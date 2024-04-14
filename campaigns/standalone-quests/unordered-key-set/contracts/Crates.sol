@@ -34,11 +34,11 @@ contract Crates is ICrates {
     }
 
     function deleteCrate(uint256 id) external {
-        uint256 crateIndex = crates[id].index;
-        require(crateIndex != 0, "Crate does not exist");
-        delete crates[id];
+        Crate storage crate = crates[id];
+        require(crate.index != 0, "Crate does not exist");
 
-        crateIds[crateIndex - 1] = crateIds[crateIds.length - 1];
+        crateIds[crate.index - 1] = crateIds[crateIds.length - 1];
         crateIds.pop();
+        crate.index = 0;
     }
 }
