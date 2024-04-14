@@ -6,8 +6,8 @@ import "./interfaces/ICrates.sol";
 contract Crates is ICrates {
     struct Crate {
         uint256 index;
-        uint256 size;
-        uint256 strength;
+        uint128 size;
+        uint128 strength;
     }
 
     mapping(uint256 => Crate) private crates;
@@ -18,7 +18,7 @@ contract Crates is ICrates {
 
         crateIds.push(id);
 
-        crates[id] = Crate({index: crateIds.length, size: size, strength: strength});
+        crates[id] = Crate({index: crateIds.length, size: uint128(size), strength: uint128(strength)});
     }
 
     function getCrate(uint256 id) external view returns (uint256 size, uint256 strength) {
@@ -39,7 +39,10 @@ contract Crates is ICrates {
 
         uint256 index = crates[id].index;
 
-        crateIds[index - 1] = crateIds[length - 1];
+        if (index - 1 != length - 1) {
+            crateIds[index - 1] = crateIds[length - 1];
+        }
+
         crateIds.pop();
         crates[id].index = 0;
     }
