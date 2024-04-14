@@ -2,19 +2,21 @@
 pragma solidity ^0.8.19;
 
 contract Elegy2 {
-
     uint32[] public lines;
-    uint public totalSum;
+    uint256 public totalSum;
 
     constructor(uint32[] memory _lines) {
         lines = _lines;
     }
 
-    function play(uint nonce) external {
-        totalSum = 0;
-        for(uint i = 0; i < lines.length; i++) {
-            totalSum += (i * nonce) * lines[i];
-        }
-    }
+    function play(uint256 nonce) external {
+        uint256 length = lines.length;
+        uint256 sum;
 
+        for (uint256 i = 0; i < length; i++) {
+            sum += (i * nonce) * lines[i];
+        }
+
+        totalSum = sum;
+    }
 }
