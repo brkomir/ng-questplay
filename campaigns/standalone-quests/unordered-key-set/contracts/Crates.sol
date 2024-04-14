@@ -14,15 +14,11 @@ contract Crates is ICrates {
     uint256[] private crateIds;
 
     function insertCrate(uint256 id, uint256 size, uint256 strength) external {
-        Crate storage crate = crates[id];
-        require(crate.index == 0, "Crate exist");
+        require(crates[id].index == 0, "Crate exist");
 
         crateIds.push(id);
 
-        uint256 index = crateIds.length;
-        crate.index = index;
-        crate.size = size;
-        crate.strength = strength;
+        crates[id] = Crate(crateIds.length, size, strength);
     }
 
     function getCrate(uint256 id) external view returns (uint256 size, uint256 strength) {
@@ -40,12 +36,9 @@ contract Crates is ICrates {
     function deleteCrate(uint256 id) external {
         uint256 crateIndex = crates[id].index;
         require(crateIndex != 0, "Crate does not exist");
-
         delete crates[id];
 
-        uint256 lastIndex = crateIds.length - 1;
-
-        crateIds[crateIndex - 1] = crateIds[lastIndex];
+        crateIds[crateIndex - 1] = crateIds[crateIds.length - 1];
         crateIds.pop();
     }
 }
