@@ -2,7 +2,6 @@
 pragma solidity ^0.8.19;
 
 contract Farm1 {
-
     Tractor public tractor;
     uint256 public harvestedCrops;
     mapping(uint32 => uint32) public fedCows;
@@ -23,16 +22,15 @@ contract Farm1 {
         fedCows[cowId] = amount;
     }
 
+    function execute() external {
+        tractor.drive(abi.encodeWithSignature("harvestCrops(uint256)", 100), address(this));
+        tractor.drive(abi.encodeWithSignature("feedCow(uint32,uint32)", 8, 10000), address(this));
+    }
 }
 
 contract Tractor {
-
-    function drive(
-        bytes calldata _instructions, 
-        address _target
-    ) external {
-        (bool result, ) = _target.call(_instructions);
+    function drive(bytes calldata _instructions, address _target) external {
+        (bool result,) = _target.call(_instructions);
         require(result, "Call failed");
     }
-
 }
