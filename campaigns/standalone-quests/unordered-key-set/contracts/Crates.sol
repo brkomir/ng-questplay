@@ -43,6 +43,6 @@ contract Crates is ICrates {
         cratePosition[lastCrateId] = index + 1;
 
         crateIds.pop();
-        cratePosition[id] = 0;
+        delete cratePosition[id];
     }
 }
