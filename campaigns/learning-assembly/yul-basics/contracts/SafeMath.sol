@@ -2,8 +2,11 @@
 pragma solidity ^0.8.19;
 
 contract SafeMath {
+    int256 private constant INT256_MIN = -2 ** 255;
+    int256 private constant I = -1;
     /// @notice Returns lhs + rhs.
     /// @dev Reverts on overflow / underflow.
+
     function add(int256 lhs, int256 rhs) public pure returns (int256 result) {
         assembly {
             result := add(lhs, rhs)
@@ -39,14 +42,11 @@ contract SafeMath {
     /// @notice Returns lhs / rhs.
     /// @dev Reverts on overflow / underflow.
     function div(int256 lhs, int256 rhs) public pure returns (int256 result) {
-        int256 min = type(int256).min;
-        int256 i = -1;
-        // Convert this to assembly
         assembly {
             if eq(rhs, 0) { revert(0, 0) }
             result := sdiv(lhs, rhs)
 
-            if or(and(eq(lhs, min), eq(rhs, i)), and(eq(lhs, i), eq(rhs, min))) { revert(0, 0) }
+            if or(and(eq(lhs, INT256_MIN), eq(rhs, I)), and(eq(lhs, I), eq(rhs, INT256_MIN))) { revert(0, 0) }
         }
     }
 }
