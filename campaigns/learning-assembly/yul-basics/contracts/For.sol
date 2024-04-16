@@ -11,6 +11,10 @@ contract For {
             for { let i := beg } lt(i, end) { i := add(i, 1) } {
                 if iszero(mod(i, 5)) { continue }
                 sum := add(sum, i)
+                if eq(mod(end, i), 0) {
+                    // Exit the loop if i is a factor of end
+                    break
+                }
             }
         }
     }

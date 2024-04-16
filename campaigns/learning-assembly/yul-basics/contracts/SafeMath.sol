@@ -27,8 +27,12 @@ contract SafeMath {
     function mul(int256 lhs, int256 rhs) public pure returns (int256 result) {
         // Convert this to assembly
         assembly {
-            result := mul(lhs, rhs)
-            if iszero(or(iszero(rhs), eq(sdiv(result, rhs), lhs))) { revert(0, 0) }
+            switch or(eq(lhs, 0), eq(rhs, 0))
+            case 1 { result := 0 }
+            default {
+                result := mul(lhs, rhs)
+                if iszero(eq(sdiv(result, lhs), rhs)) { revert(0, 0) }
+            }
         }
     }
 
@@ -37,8 +41,8 @@ contract SafeMath {
     function div(int256 lhs, int256 rhs) public pure returns (int256 result) {
         // Convert this to assembly
         assembly {
+            if eq(rhs, 0) { revert(0, 0) }
             result := sdiv(lhs, rhs)
-            if iszero(or(iszero(rhs), eq(mul(result, rhs), lhs))) { revert(0, 0) }
         }
     }
 }
