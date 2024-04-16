@@ -10,11 +10,11 @@ contract For {
         assembly {
             for { let i := beg } lt(i, end) { i := add(i, 1) } {
                 if iszero(mod(i, 5)) { continue }
-                sum := add(sum, i)
-                if eq(mod(end, i), 0) {
+                if iszero(mod(end, i)) {
                     // Exit the loop if i is a factor of end
                     break
                 }
+                sum := add(sum, i)
             }
         }
     }

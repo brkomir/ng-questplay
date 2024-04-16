@@ -39,10 +39,14 @@ contract SafeMath {
     /// @notice Returns lhs / rhs.
     /// @dev Reverts on overflow / underflow.
     function div(int256 lhs, int256 rhs) public pure returns (int256 result) {
+        int256 min = type(int256).min;
+        int256 i = -1;
         // Convert this to assembly
         assembly {
             if eq(rhs, 0) { revert(0, 0) }
             result := sdiv(lhs, rhs)
+
+            if or(and(eq(lhs, min), eq(rhs, i)), and(eq(lhs, i), eq(rhs, min))) { revert(0, 0) }
         }
     }
 }
