@@ -1,10 +1,9 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.19;
 
-import "@openzeppelin/contracts/token/ERC721/ERC721.sol";
+import "@openzeppelin/contracts-upgradeable/token/ERC721/ERC721Upgradeable.sol";
 
-contract UltimateSuitV1 is ERC721 {
-
+contract UltimateSuitV1 is ERC721Upgradeable {
     // DO NOT REMOVE
     enum Status {
         CONFIRMED_BY_A,
@@ -23,52 +22,40 @@ contract UltimateSuitV1 is ERC721 {
     address private pilotB;
 
     uint256 public bombCount;
-    mapping (uint => BombStats) private bombStats;
+    mapping(uint256 => BombStats) private bombStats;
 
     modifier isPilot(address _address) {
         require(_address == pilotA || _address == pilotB, "Not a pilot");
-        _; 
+        _;
     }
-    
-    constructor() ERC721("Ultimate Suit", "SUIT") {}
 
-    function initialize(address _pilotA, address _pilotB) external {
+    function initialize(address _pilotA, address _pilotB) external initializer {
+        super.__ERC721_init("Ultimate Suit", "SUIT");
+
         pilotA = _pilotA;
         pilotB = _pilotB;
     }
 
-    function createBomb(
-        address _target, 
-        uint256 _damage
-    ) public isPilot(msg.sender) returns (uint256 bombId) {
+    function createBomb(address _target, uint256 _damage) public isPilot(msg.sender) returns (uint256 bombId) {
         _mint(address(this), bombCount);
         BombStats storage stats = bombStats[bombCount];
         stats.target = _target;
         stats.damage = _damage;
-        stats.status = msg.sender == pilotA
-            ? Status.CONFIRMED_BY_A
-            : Status.CONFIRMED_BY_B;
+        stats.status = msg.sender == pilotA ? Status.CONFIRMED_BY_A : Status.CONFIRMED_BY_B;
 
         return bombCount++;
     }
 
     function confirmBomb(uint256 bombId) public isPilot(msg.sender) {
         require(bombId < bombCount, "Bomb not initialized");
-        Status expectedStatus = msg.sender == pilotA 
-            ? Status.CONFIRMED_BY_B 
-            : Status.CONFIRMED_BY_A;
+        Status expectedStatus = msg.sender == pilotA ? Status.CONFIRMED_BY_B : Status.CONFIRMED_BY_A;
         require(bombStats[bombId].status == expectedStatus, "msg.sender already confirmed bomb");
 
         bombStats[bombId].status = Status.LAUNCHED;
-        _transfer(
-            address(this), 
-            bombStats[bombId].target,
-            bombId
-        );
+        _transfer(address(this), bombStats[bombId].target, bombId);
     }
 
     function getPilots() external view returns (address, address) {
         return (pilotA, pilotB);
     }
-
 }
