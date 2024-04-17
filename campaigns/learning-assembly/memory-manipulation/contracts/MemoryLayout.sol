@@ -32,8 +32,9 @@ contract MemoryLayout {
             let offset := 0x20
 
             for { let i := 1 } lt(i, add(size, 1)) { i := add(i, 1) } {
+                mstore(add(array, offset), value)
+
                 offset := add(offset, 1)
-                mstore8(add(array, offset), value)
             }
 
             mstore(0x40, add(array, offset))
