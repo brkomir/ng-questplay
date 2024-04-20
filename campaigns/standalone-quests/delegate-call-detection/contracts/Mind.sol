@@ -3,11 +3,15 @@ pragma solidity ^0.8.19;
 
 contract Mind {
     /// @notice This could be useful...
-    constructor() {}
+    address public immutable iAm;
+
+    constructor() {
+        iAm = address(this);
+    }
 
     /// @notice Checks if the current call is a delegate call.
     /// @return isDelegate true if this is a delegate call, false otherwise.
     function isDelegateCall() public view returns (bool isDelegate) {
-        
+        return address(this) != iAm;
     }
 }
