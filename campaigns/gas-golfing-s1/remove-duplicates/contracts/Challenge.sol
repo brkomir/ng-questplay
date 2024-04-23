@@ -5,7 +5,16 @@ contract Challenge {
     function dispelDuplicates(uint8[] calldata) external pure returns (uint8[] memory output) {
         assembly {
             // set to the free memory pointer
-            output := 0x80
+            output := 0x60
+
+            if iszero(calldataload(0x24)) {
+                // set the length of the output
+                mstore(0x60, 0)
+                // set the free memory pointer
+                mstore(0x40, 0x80)
+                return(0x60, 0x20)
+            }
+
             // bitfield to keep track of seen elements
             let seen := 0
             // output offset to write the next element
@@ -13,19 +22,11 @@ contract Challenge {
             // calldata offset of the next element to read
             let inputOffset // 0x4 (selector) + 0x20 (calldata location) + 0x20 (length)
 
-            if iszero(calldataload(0x24)) {
-                // set the length of the output
-                mstore(0x80, 0)
-                // set the free memory pointer
-                mstore(0x40, 0xa0)
-                return(0x80, 0x20)
-            }
-
             // always copy the first element if present
             if lt(0x44, calldatasize()) {
                 seen := or(seen, shl(calldataload(0x44), 0x1))
-                mstore(0xa0, calldataload(0x44))
-                outputOffset := 0xc0 // 0xa0 + 0x20
+                mstore(0x80, calldataload(0x44))
+                outputOffset := 0xa0 // 0xa0 + 0x20
                 inputOffset := 0x64 // 0x44 + 0x20
             }
 
@@ -44,7 +45,7 @@ contract Challenge {
             }
 
             // set the length of the output
-            mstore(0x80, shr(5, sub(outputOffset, 0xa0)))
+            mstore(0x60, shr(5, sub(outputOffset, 0x80)))
             // set the free memory pointer
             mstore(0x40, outputOffset)
         }
