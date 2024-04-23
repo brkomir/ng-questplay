@@ -12,16 +12,26 @@ contract Challenge {
             let outputOffset := 0xa0 // 0x80 + 0x20
             // calldata offset of the next element to read
             let inputOffset := 0x44 // 0x4 (selector) + 0x20 (calldata location) + 0x20 (length)
-            let size := calldatasize()
+
+            // always copy the first element if present
+            if lt(inputOffset, calldatasize()) {
+                let value := calldataload(inputOffset)
+                seen := or(seen, shl(value, 0x1))
+                mstore(outputOffset, value)
+                outputOffset := 0xc0 // 0xa0 + 0x20
+                inputOffset := 0x64 // 0x44 + 0x20
+            }
 
             // copy the rest of the elements if they are not duplicates
-            for {} lt(inputOffset, size) {} {
+            for {} lt(inputOffset, calldatasize()) {} {
                 let value := calldataload(inputOffset)
                 let mask := shl(value, 0x1)
                 if iszero(and(seen, mask)) {
                     seen := or(seen, mask)
                     mstore(outputOffset, value)
                     outputOffset := add(outputOffset, 0x20)
+                    inputOffset := add(inputOffset, 0x20)
+                    continue
                 }
 
                 inputOffset := add(inputOffset, 0x20)
