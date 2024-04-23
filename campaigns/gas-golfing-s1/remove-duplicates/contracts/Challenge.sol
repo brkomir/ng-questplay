@@ -22,19 +22,27 @@ contract Challenge {
                 inputOffset := 0x64 // 0x44 + 0x20
             }
 
+            let start := inputOffset
             // copy the rest of the elements if they are not duplicates
             for {} lt(inputOffset, calldatasize()) {} {
-                let value := calldataload(inputOffset)
-                let mask := shl(value, 0x1)
+                let mask := shl(calldataload(inputOffset), 0x1)
                 if iszero(and(seen, mask)) {
                     seen := or(seen, mask)
-                    mstore(outputOffset, value)
-                    outputOffset := add(outputOffset, 0x20)
+                    // mstore(outputOffset, calldataload(inputOffset))
+                    // outputOffset := add(outputOffset, 0x20)
                     inputOffset := add(inputOffset, 0x20)
+                    if eq(inputOffset, calldatasize()) {
+                        calldatacopy(outputOffset, start, sub(inputOffset, start))
+                        outputOffset := add(outputOffset, sub(inputOffset, start))
+                    }
                     continue
                 }
 
+                // copy the next x elements from the start value
+                calldatacopy(outputOffset, start, sub(inputOffset, start))
+                outputOffset := add(outputOffset, sub(inputOffset, start))
                 inputOffset := add(inputOffset, 0x20)
+                start := inputOffset
             }
 
             // set the length of the output
