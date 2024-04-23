@@ -12,9 +12,10 @@ contract Challenge {
             let outputOffset := 0xa0 // 0x80 + 0x20
             // calldata offset of the next element to read
             let inputOffset := 0x44 // 0x4 (selector) + 0x20 (calldata location) + 0x20 (length)
+            let size := calldatasize()
 
             // copy the rest of the elements if they are not duplicates
-            for {} lt(inputOffset, calldatasize()) {} {
+            for {} lt(inputOffset, size) {} {
                 let value := calldataload(inputOffset)
                 let mask := shl(value, 0x1)
                 if iszero(and(seen, mask)) {
