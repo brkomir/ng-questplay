@@ -21,8 +21,6 @@ contract Challenge {
                     seen := or(seen, mask)
                     mstore(outputOffset, value)
                     outputOffset := add(outputOffset, 0x20)
-                    inputOffset := add(inputOffset, 0x20)
-                    continue
                 }
 
                 inputOffset := add(inputOffset, 0x20)
