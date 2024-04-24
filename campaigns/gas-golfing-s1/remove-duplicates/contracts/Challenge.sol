@@ -2,51 +2,40 @@
 pragma solidity ^0.8.19;
 
 contract Challenge {
-    function dispelDuplicates(uint8[] calldata) external pure returns (uint8[] memory output) {
+    // NOTE: input array length is max 64 elements
+    function dispelDuplicates(uint8[] calldata input) external pure returns (uint8[] memory output) {
         assembly {
-            // set to the free memory pointer
+            // Allocate memory for the output array; assume maximum input length is 64
+            let increment := 0x20
             output := 0x60
 
-            if iszero(calldataload(0x24)) {
-                // set the length of the output
-                mstore(0x60, 0)
-                // set the free memory pointer
-                mstore(0x40, 0x80)
-                return(0x60, 0x20)
-            }
+            let outputOffset := add(output, increment) // Start after the length slot
 
-            // bitfield to keep track of seen elements
+            // Initialize a 256-bit vector to track seen uint8 values
             let seen := 0
-            // output offset to write the next element
-            let outputOffset // 0x80 + 0x20
-            // calldata offset of the next element to read
-            let inputOffset // 0x4 (selector) + 0x20 (calldata location) + 0x20 (length)
+            let len := calldatasize()
+            let mask := 0
+            let val := 0
 
-            // always copy the first element if present
-            if lt(0x44, calldatasize()) {
-                seen := or(seen, shl(calldataload(0x44), 0x1))
-                mstore(0x80, calldataload(0x44))
-                outputOffset := 0xa0 // 0xa0 + 0x20
-                inputOffset := 0x64 // 0x44 + 0x20
-            }
+            // Iterate over each element in the input data
+            for {} lt(input.offset, len) { input.offset := add(input.offset, increment) } {
+                val := calldataload(input.offset)
+                mask := shl(val, 1)
 
-            // copy the rest of the elements if they are not duplicates
-            for {} lt(inputOffset, calldatasize()) {} {
-                let mask := shl(calldataload(inputOffset), 0x1)
+                // Check if the element has been seen; if not, store it and update the seen vector
                 if iszero(and(seen, mask)) {
                     seen := or(seen, mask)
-                    mstore(outputOffset, calldataload(inputOffset))
-                    outputOffset := add(outputOffset, 0x20)
-                    inputOffset := add(inputOffset, 0x20)
+                    mstore(outputOffset, val)
+                    outputOffset := add(outputOffset, increment)
                     continue
                 }
 
-                inputOffset := add(inputOffset, 0x20)
+                input.length := sub(input.length, 1)
             }
 
-            // set the length of the output
-            mstore(0x60, shr(5, sub(outputOffset, 0x80)))
-            // set the free memory pointer
+            // Set the length of the output array
+            mstore(output, input.length)
+            // Update the free memory pointer
             mstore(0x40, outputOffset)
         }
     }
