@@ -18,11 +18,10 @@ contract Challenge {
             let seen := 0
 
             // *** 1 *** //
-            let mask := shl(calldataload(input.offset), 1)
             // Check if the element has been seen; if not, store it and update the seen vector
-            if iszero(and(seen, mask)) {
+            if iszero(and(seen, shl(calldataload(input.offset), 1))) {
                 mstore(outputOffset, calldataload(input.offset))
-                seen := or(seen, mask)
+                seen := or(seen, shl(calldataload(input.offset), 1))
                 outputOffset := add(outputOffset, increment)
             }
             input.offset := add(input.offset, increment)
@@ -33,11 +32,10 @@ contract Challenge {
             }
 
             // *** 2 *** //
-            mask := shl(calldataload(input.offset), 1)
             // Check if the element has been seen; if not, store it and update the seen vector
-            if iszero(and(seen, mask)) {
+            if iszero(and(seen, shl(calldataload(input.offset), 1))) {
                 mstore(outputOffset, calldataload(input.offset))
-                seen := or(seen, mask)
+                seen := or(seen, shl(calldataload(input.offset), 1))
                 outputOffset := add(outputOffset, increment)
             }
             input.offset := add(input.offset, increment)
@@ -49,11 +47,9 @@ contract Challenge {
 
             // *** 3 *** //
             // Check if the element has been seen; if not, store it and update the seen vector
-            mask := shl(calldataload(input.offset), 1)
-            // Check if the element has been seen; if not, store it and update the seen vector
-            if iszero(and(seen, mask)) {
+            if iszero(and(seen, shl(calldataload(input.offset), 1))) {
                 mstore(outputOffset, calldataload(input.offset))
-                seen := or(seen, mask)
+                seen := or(seen, shl(calldataload(input.offset), 1))
                 outputOffset := add(outputOffset, increment)
             }
             input.offset := add(input.offset, increment)
@@ -65,11 +61,9 @@ contract Challenge {
 
             // *** 4 *** //
             // Check if the element has been seen; if not, store it and update the seen vector
-            mask := shl(calldataload(input.offset), 1)
-            // Check if the element has been seen; if not, store it and update the seen vector
-            if iszero(and(seen, mask)) {
+            if iszero(and(seen, shl(calldataload(input.offset), 1))) {
                 mstore(outputOffset, calldataload(input.offset))
-                seen := or(seen, mask)
+                seen := or(seen, shl(calldataload(input.offset), 1))
                 outputOffset := add(outputOffset, increment)
             }
             input.offset := add(input.offset, increment)
@@ -81,11 +75,9 @@ contract Challenge {
 
             // *** 5 *** //
             // Check if the element has been seen; if not, store it and update the seen vector
-            mask := shl(calldataload(input.offset), 1)
-            // Check if the element has been seen; if not, store it and update the seen vector
-            if iszero(and(seen, mask)) {
+            if iszero(and(seen, shl(calldataload(input.offset), 1))) {
                 mstore(outputOffset, calldataload(input.offset))
-                seen := or(seen, mask)
+                seen := or(seen, shl(calldataload(input.offset), 1))
                 outputOffset := add(outputOffset, increment)
             }
             input.offset := add(input.offset, increment)
@@ -97,11 +89,9 @@ contract Challenge {
 
             // *** 6 *** //
             // Check if the element has been seen; if not, store it and update the seen vector
-            mask := shl(calldataload(input.offset), 1)
-            // Check if the element has been seen; if not, store it and update the seen vector
-            if iszero(and(seen, mask)) {
+            if iszero(and(seen, shl(calldataload(input.offset), 1))) {
                 mstore(outputOffset, calldataload(input.offset))
-                seen := or(seen, mask)
+                seen := or(seen, shl(calldataload(input.offset), 1))
                 outputOffset := add(outputOffset, increment)
             }
             input.offset := add(input.offset, increment)
@@ -113,11 +103,9 @@ contract Challenge {
 
             // *** 7 *** //
             // Check if the element has been seen; if not, store it and update the seen vector
-            mask := shl(calldataload(input.offset), 1)
-            // Check if the element has been seen; if not, store it and update the seen vector
-            if iszero(and(seen, mask)) {
+            if iszero(and(seen, shl(calldataload(input.offset), 1))) {
                 mstore(outputOffset, calldataload(input.offset))
-                seen := or(seen, mask)
+                seen := or(seen, shl(calldataload(input.offset), 1))
                 outputOffset := add(outputOffset, increment)
             }
             input.offset := add(input.offset, increment)
@@ -129,11 +117,9 @@ contract Challenge {
 
             // *** 8 *** //
             // Check if the element has been seen; if not, store it and update the seen vector
-            mask := shl(calldataload(input.offset), 1)
-            // Check if the element has been seen; if not, store it and update the seen vector
-            if iszero(and(seen, mask)) {
+            if iszero(and(seen, shl(calldataload(input.offset), 1))) {
                 mstore(outputOffset, calldataload(input.offset))
-                seen := or(seen, mask)
+                seen := or(seen, shl(calldataload(input.offset), 1))
                 outputOffset := add(outputOffset, increment)
             }
             input.offset := add(input.offset, increment)
@@ -145,11 +131,9 @@ contract Challenge {
 
             // *** 1 *** //
             // Check if the element has been seen; if not, store it and update the seen vector
-            mask := shl(calldataload(input.offset), 1)
-            // Check if the element has been seen; if not, store it and update the seen vector
-            if iszero(and(seen, mask)) {
+            if iszero(and(seen, shl(calldataload(input.offset), 1))) {
                 mstore(outputOffset, calldataload(input.offset))
-                seen := or(seen, mask)
+                seen := or(seen, shl(calldataload(input.offset), 1))
                 outputOffset := add(outputOffset, increment)
             }
             input.offset := add(input.offset, increment)
@@ -161,11 +145,9 @@ contract Challenge {
 
             // *** 2 *** //
             // Check if the element has been seen; if not, store it and update the seen vector
-            mask := shl(calldataload(input.offset), 1)
-            // Check if the element has been seen; if not, store it and update the seen vector
-            if iszero(and(seen, mask)) {
+            if iszero(and(seen, shl(calldataload(input.offset), 1))) {
                 mstore(outputOffset, calldataload(input.offset))
-                seen := or(seen, mask)
+                seen := or(seen, shl(calldataload(input.offset), 1))
                 outputOffset := add(outputOffset, increment)
             }
             input.offset := add(input.offset, increment)
@@ -177,11 +159,9 @@ contract Challenge {
 
             // *** 3 *** //
             // Check if the element has been seen; if not, store it and update the seen vector
-            mask := shl(calldataload(input.offset), 1)
-            // Check if the element has been seen; if not, store it and update the seen vector
-            if iszero(and(seen, mask)) {
+            if iszero(and(seen, shl(calldataload(input.offset), 1))) {
                 mstore(outputOffset, calldataload(input.offset))
-                seen := or(seen, mask)
+                seen := or(seen, shl(calldataload(input.offset), 1))
                 outputOffset := add(outputOffset, increment)
             }
             input.offset := add(input.offset, increment)
@@ -193,11 +173,9 @@ contract Challenge {
 
             // *** 4 *** //
             // Check if the element has been seen; if not, store it and update the seen vector
-            mask := shl(calldataload(input.offset), 1)
-            // Check if the element has been seen; if not, store it and update the seen vector
-            if iszero(and(seen, mask)) {
+            if iszero(and(seen, shl(calldataload(input.offset), 1))) {
                 mstore(outputOffset, calldataload(input.offset))
-                seen := or(seen, mask)
+                seen := or(seen, shl(calldataload(input.offset), 1))
                 outputOffset := add(outputOffset, increment)
             }
             input.offset := add(input.offset, increment)
@@ -209,11 +187,9 @@ contract Challenge {
 
             // *** 5 *** //
             // Check if the element has been seen; if not, store it and update the seen vector
-            mask := shl(calldataload(input.offset), 1)
-            // Check if the element has been seen; if not, store it and update the seen vector
-            if iszero(and(seen, mask)) {
+            if iszero(and(seen, shl(calldataload(input.offset), 1))) {
                 mstore(outputOffset, calldataload(input.offset))
-                seen := or(seen, mask)
+                seen := or(seen, shl(calldataload(input.offset), 1))
                 outputOffset := add(outputOffset, increment)
             }
             input.offset := add(input.offset, increment)
@@ -225,11 +201,9 @@ contract Challenge {
 
             // *** 6 *** //
             // Check if the element has been seen; if not, store it and update the seen vector
-            mask := shl(calldataload(input.offset), 1)
-            // Check if the element has been seen; if not, store it and update the seen vector
-            if iszero(and(seen, mask)) {
+            if iszero(and(seen, shl(calldataload(input.offset), 1))) {
                 mstore(outputOffset, calldataload(input.offset))
-                seen := or(seen, mask)
+                seen := or(seen, shl(calldataload(input.offset), 1))
                 outputOffset := add(outputOffset, increment)
             }
             input.offset := add(input.offset, increment)
@@ -241,11 +215,9 @@ contract Challenge {
 
             // *** 7 *** //
             // Check if the element has been seen; if not, store it and update the seen vector
-            mask := shl(calldataload(input.offset), 1)
-            // Check if the element has been seen; if not, store it and update the seen vector
-            if iszero(and(seen, mask)) {
+            if iszero(and(seen, shl(calldataload(input.offset), 1))) {
                 mstore(outputOffset, calldataload(input.offset))
-                seen := or(seen, mask)
+                seen := or(seen, shl(calldataload(input.offset), 1))
                 outputOffset := add(outputOffset, increment)
             }
             input.offset := add(input.offset, increment)
@@ -257,11 +229,9 @@ contract Challenge {
 
             // *** 8 *** //
             // Check if the element has been seen; if not, store it and update the seen vector
-            mask := shl(calldataload(input.offset), 1)
-            // Check if the element has been seen; if not, store it and update the seen vector
-            if iszero(and(seen, mask)) {
+            if iszero(and(seen, shl(calldataload(input.offset), 1))) {
                 mstore(outputOffset, calldataload(input.offset))
-                seen := or(seen, mask)
+                seen := or(seen, shl(calldataload(input.offset), 1))
                 outputOffset := add(outputOffset, increment)
             }
             input.offset := add(input.offset, increment)
@@ -273,11 +243,9 @@ contract Challenge {
 
             // *** 1 *** //
             // Check if the element has been seen; if not, store it and update the seen vector
-            mask := shl(calldataload(input.offset), 1)
-            // Check if the element has been seen; if not, store it and update the seen vector
-            if iszero(and(seen, mask)) {
+            if iszero(and(seen, shl(calldataload(input.offset), 1))) {
                 mstore(outputOffset, calldataload(input.offset))
-                seen := or(seen, mask)
+                seen := or(seen, shl(calldataload(input.offset), 1))
                 outputOffset := add(outputOffset, increment)
             }
             input.offset := add(input.offset, increment)
@@ -289,11 +257,9 @@ contract Challenge {
 
             // *** 2 *** //
             // Check if the element has been seen; if not, store it and update the seen vector
-            mask := shl(calldataload(input.offset), 1)
-            // Check if the element has been seen; if not, store it and update the seen vector
-            if iszero(and(seen, mask)) {
+            if iszero(and(seen, shl(calldataload(input.offset), 1))) {
                 mstore(outputOffset, calldataload(input.offset))
-                seen := or(seen, mask)
+                seen := or(seen, shl(calldataload(input.offset), 1))
                 outputOffset := add(outputOffset, increment)
             }
             input.offset := add(input.offset, increment)
@@ -305,11 +271,9 @@ contract Challenge {
 
             // *** 3 *** //
             // Check if the element has been seen; if not, store it and update the seen vector
-            mask := shl(calldataload(input.offset), 1)
-            // Check if the element has been seen; if not, store it and update the seen vector
-            if iszero(and(seen, mask)) {
+            if iszero(and(seen, shl(calldataload(input.offset), 1))) {
                 mstore(outputOffset, calldataload(input.offset))
-                seen := or(seen, mask)
+                seen := or(seen, shl(calldataload(input.offset), 1))
                 outputOffset := add(outputOffset, increment)
             }
             input.offset := add(input.offset, increment)
@@ -321,11 +285,9 @@ contract Challenge {
 
             // *** 4 *** //
             // Check if the element has been seen; if not, store it and update the seen vector
-            mask := shl(calldataload(input.offset), 1)
-            // Check if the element has been seen; if not, store it and update the seen vector
-            if iszero(and(seen, mask)) {
+            if iszero(and(seen, shl(calldataload(input.offset), 1))) {
                 mstore(outputOffset, calldataload(input.offset))
-                seen := or(seen, mask)
+                seen := or(seen, shl(calldataload(input.offset), 1))
                 outputOffset := add(outputOffset, increment)
             }
             input.offset := add(input.offset, increment)
@@ -337,11 +299,9 @@ contract Challenge {
 
             // *** 5 *** //
             // Check if the element has been seen; if not, store it and update the seen vector
-            mask := shl(calldataload(input.offset), 1)
-            // Check if the element has been seen; if not, store it and update the seen vector
-            if iszero(and(seen, mask)) {
+            if iszero(and(seen, shl(calldataload(input.offset), 1))) {
                 mstore(outputOffset, calldataload(input.offset))
-                seen := or(seen, mask)
+                seen := or(seen, shl(calldataload(input.offset), 1))
                 outputOffset := add(outputOffset, increment)
             }
             input.offset := add(input.offset, increment)
@@ -353,11 +313,9 @@ contract Challenge {
 
             // *** 6 *** //
             // Check if the element has been seen; if not, store it and update the seen vector
-            mask := shl(calldataload(input.offset), 1)
-            // Check if the element has been seen; if not, store it and update the seen vector
-            if iszero(and(seen, mask)) {
+            if iszero(and(seen, shl(calldataload(input.offset), 1))) {
                 mstore(outputOffset, calldataload(input.offset))
-                seen := or(seen, mask)
+                seen := or(seen, shl(calldataload(input.offset), 1))
                 outputOffset := add(outputOffset, increment)
             }
             input.offset := add(input.offset, increment)
@@ -369,11 +327,9 @@ contract Challenge {
 
             // *** 7 *** //
             // Check if the element has been seen; if not, store it and update the seen vector
-            mask := shl(calldataload(input.offset), 1)
-            // Check if the element has been seen; if not, store it and update the seen vector
-            if iszero(and(seen, mask)) {
+            if iszero(and(seen, shl(calldataload(input.offset), 1))) {
                 mstore(outputOffset, calldataload(input.offset))
-                seen := or(seen, mask)
+                seen := or(seen, shl(calldataload(input.offset), 1))
                 outputOffset := add(outputOffset, increment)
             }
             input.offset := add(input.offset, increment)
@@ -385,11 +341,9 @@ contract Challenge {
 
             // *** 8 *** //
             // Check if the element has been seen; if not, store it and update the seen vector
-            mask := shl(calldataload(input.offset), 1)
-            // Check if the element has been seen; if not, store it and update the seen vector
-            if iszero(and(seen, mask)) {
+            if iszero(and(seen, shl(calldataload(input.offset), 1))) {
                 mstore(outputOffset, calldataload(input.offset))
-                seen := or(seen, mask)
+                seen := or(seen, shl(calldataload(input.offset), 1))
                 outputOffset := add(outputOffset, increment)
             }
             input.offset := add(input.offset, increment)
@@ -401,11 +355,9 @@ contract Challenge {
 
             // *** 1 *** //
             // Check if the element has been seen; if not, store it and update the seen vector
-            mask := shl(calldataload(input.offset), 1)
-            // Check if the element has been seen; if not, store it and update the seen vector
-            if iszero(and(seen, mask)) {
+            if iszero(and(seen, shl(calldataload(input.offset), 1))) {
                 mstore(outputOffset, calldataload(input.offset))
-                seen := or(seen, mask)
+                seen := or(seen, shl(calldataload(input.offset), 1))
                 outputOffset := add(outputOffset, increment)
             }
             input.offset := add(input.offset, increment)
@@ -417,11 +369,9 @@ contract Challenge {
 
             // *** 2 *** //
             // Check if the element has been seen; if not, store it and update the seen vector
-            mask := shl(calldataload(input.offset), 1)
-            // Check if the element has been seen; if not, store it and update the seen vector
-            if iszero(and(seen, mask)) {
+            if iszero(and(seen, shl(calldataload(input.offset), 1))) {
                 mstore(outputOffset, calldataload(input.offset))
-                seen := or(seen, mask)
+                seen := or(seen, shl(calldataload(input.offset), 1))
                 outputOffset := add(outputOffset, increment)
             }
             input.offset := add(input.offset, increment)
@@ -433,11 +383,9 @@ contract Challenge {
 
             // *** 3 *** //
             // Check if the element has been seen; if not, store it and update the seen vector
-            mask := shl(calldataload(input.offset), 1)
-            // Check if the element has been seen; if not, store it and update the seen vector
-            if iszero(and(seen, mask)) {
+            if iszero(and(seen, shl(calldataload(input.offset), 1))) {
                 mstore(outputOffset, calldataload(input.offset))
-                seen := or(seen, mask)
+                seen := or(seen, shl(calldataload(input.offset), 1))
                 outputOffset := add(outputOffset, increment)
             }
             input.offset := add(input.offset, increment)
@@ -449,11 +397,9 @@ contract Challenge {
 
             // *** 4 *** //
             // Check if the element has been seen; if not, store it and update the seen vector
-            mask := shl(calldataload(input.offset), 1)
-            // Check if the element has been seen; if not, store it and update the seen vector
-            if iszero(and(seen, mask)) {
+            if iszero(and(seen, shl(calldataload(input.offset), 1))) {
                 mstore(outputOffset, calldataload(input.offset))
-                seen := or(seen, mask)
+                seen := or(seen, shl(calldataload(input.offset), 1))
                 outputOffset := add(outputOffset, increment)
             }
             input.offset := add(input.offset, increment)
@@ -465,11 +411,9 @@ contract Challenge {
 
             // *** 5 *** //
             // Check if the element has been seen; if not, store it and update the seen vector
-            mask := shl(calldataload(input.offset), 1)
-            // Check if the element has been seen; if not, store it and update the seen vector
-            if iszero(and(seen, mask)) {
+            if iszero(and(seen, shl(calldataload(input.offset), 1))) {
                 mstore(outputOffset, calldataload(input.offset))
-                seen := or(seen, mask)
+                seen := or(seen, shl(calldataload(input.offset), 1))
                 outputOffset := add(outputOffset, increment)
             }
             input.offset := add(input.offset, increment)
@@ -481,11 +425,9 @@ contract Challenge {
 
             // *** 6 *** //
             // Check if the element has been seen; if not, store it and update the seen vector
-            mask := shl(calldataload(input.offset), 1)
-            // Check if the element has been seen; if not, store it and update the seen vector
-            if iszero(and(seen, mask)) {
+            if iszero(and(seen, shl(calldataload(input.offset), 1))) {
                 mstore(outputOffset, calldataload(input.offset))
-                seen := or(seen, mask)
+                seen := or(seen, shl(calldataload(input.offset), 1))
                 outputOffset := add(outputOffset, increment)
             }
             input.offset := add(input.offset, increment)
@@ -497,11 +439,9 @@ contract Challenge {
 
             // *** 7 *** //
             // Check if the element has been seen; if not, store it and update the seen vector
-            mask := shl(calldataload(input.offset), 1)
-            // Check if the element has been seen; if not, store it and update the seen vector
-            if iszero(and(seen, mask)) {
+            if iszero(and(seen, shl(calldataload(input.offset), 1))) {
                 mstore(outputOffset, calldataload(input.offset))
-                seen := or(seen, mask)
+                seen := or(seen, shl(calldataload(input.offset), 1))
                 outputOffset := add(outputOffset, increment)
             }
             input.offset := add(input.offset, increment)
@@ -513,11 +453,9 @@ contract Challenge {
 
             // *** 8 *** //
             // Check if the element has been seen; if not, store it and update the seen vector
-            mask := shl(calldataload(input.offset), 1)
-            // Check if the element has been seen; if not, store it and update the seen vector
-            if iszero(and(seen, mask)) {
+            if iszero(and(seen, shl(calldataload(input.offset), 1))) {
                 mstore(outputOffset, calldataload(input.offset))
-                seen := or(seen, mask)
+                seen := or(seen, shl(calldataload(input.offset), 1))
                 outputOffset := add(outputOffset, increment)
             }
             input.offset := add(input.offset, increment)
@@ -529,11 +467,9 @@ contract Challenge {
 
             // *** 1 *** //
             // Check if the element has been seen; if not, store it and update the seen vector
-            mask := shl(calldataload(input.offset), 1)
-            // Check if the element has been seen; if not, store it and update the seen vector
-            if iszero(and(seen, mask)) {
+            if iszero(and(seen, shl(calldataload(input.offset), 1))) {
                 mstore(outputOffset, calldataload(input.offset))
-                seen := or(seen, mask)
+                seen := or(seen, shl(calldataload(input.offset), 1))
                 outputOffset := add(outputOffset, increment)
             }
             input.offset := add(input.offset, increment)
@@ -545,11 +481,9 @@ contract Challenge {
 
             // *** 2 *** //
             // Check if the element has been seen; if not, store it and update the seen vector
-            mask := shl(calldataload(input.offset), 1)
-            // Check if the element has been seen; if not, store it and update the seen vector
-            if iszero(and(seen, mask)) {
+            if iszero(and(seen, shl(calldataload(input.offset), 1))) {
                 mstore(outputOffset, calldataload(input.offset))
-                seen := or(seen, mask)
+                seen := or(seen, shl(calldataload(input.offset), 1))
                 outputOffset := add(outputOffset, increment)
             }
             input.offset := add(input.offset, increment)
@@ -561,11 +495,9 @@ contract Challenge {
 
             // *** 3 *** //
             // Check if the element has been seen; if not, store it and update the seen vector
-            mask := shl(calldataload(input.offset), 1)
-            // Check if the element has been seen; if not, store it and update the seen vector
-            if iszero(and(seen, mask)) {
+            if iszero(and(seen, shl(calldataload(input.offset), 1))) {
                 mstore(outputOffset, calldataload(input.offset))
-                seen := or(seen, mask)
+                seen := or(seen, shl(calldataload(input.offset), 1))
                 outputOffset := add(outputOffset, increment)
             }
             input.offset := add(input.offset, increment)
@@ -577,11 +509,9 @@ contract Challenge {
 
             // *** 4 *** //
             // Check if the element has been seen; if not, store it and update the seen vector
-            mask := shl(calldataload(input.offset), 1)
-            // Check if the element has been seen; if not, store it and update the seen vector
-            if iszero(and(seen, mask)) {
+            if iszero(and(seen, shl(calldataload(input.offset), 1))) {
                 mstore(outputOffset, calldataload(input.offset))
-                seen := or(seen, mask)
+                seen := or(seen, shl(calldataload(input.offset), 1))
                 outputOffset := add(outputOffset, increment)
             }
             input.offset := add(input.offset, increment)
@@ -593,11 +523,9 @@ contract Challenge {
 
             // *** 5 *** //
             // Check if the element has been seen; if not, store it and update the seen vector
-            mask := shl(calldataload(input.offset), 1)
-            // Check if the element has been seen; if not, store it and update the seen vector
-            if iszero(and(seen, mask)) {
+            if iszero(and(seen, shl(calldataload(input.offset), 1))) {
                 mstore(outputOffset, calldataload(input.offset))
-                seen := or(seen, mask)
+                seen := or(seen, shl(calldataload(input.offset), 1))
                 outputOffset := add(outputOffset, increment)
             }
             input.offset := add(input.offset, increment)
@@ -609,11 +537,9 @@ contract Challenge {
 
             // *** 6 *** //
             // Check if the element has been seen; if not, store it and update the seen vector
-            mask := shl(calldataload(input.offset), 1)
-            // Check if the element has been seen; if not, store it and update the seen vector
-            if iszero(and(seen, mask)) {
+            if iszero(and(seen, shl(calldataload(input.offset), 1))) {
                 mstore(outputOffset, calldataload(input.offset))
-                seen := or(seen, mask)
+                seen := or(seen, shl(calldataload(input.offset), 1))
                 outputOffset := add(outputOffset, increment)
             }
             input.offset := add(input.offset, increment)
@@ -625,11 +551,9 @@ contract Challenge {
 
             // *** 7 *** //
             // Check if the element has been seen; if not, store it and update the seen vector
-            mask := shl(calldataload(input.offset), 1)
-            // Check if the element has been seen; if not, store it and update the seen vector
-            if iszero(and(seen, mask)) {
+            if iszero(and(seen, shl(calldataload(input.offset), 1))) {
                 mstore(outputOffset, calldataload(input.offset))
-                seen := or(seen, mask)
+                seen := or(seen, shl(calldataload(input.offset), 1))
                 outputOffset := add(outputOffset, increment)
             }
             input.offset := add(input.offset, increment)
@@ -641,11 +565,9 @@ contract Challenge {
 
             // *** 8 *** //
             // Check if the element has been seen; if not, store it and update the seen vector
-            mask := shl(calldataload(input.offset), 1)
-            // Check if the element has been seen; if not, store it and update the seen vector
-            if iszero(and(seen, mask)) {
+            if iszero(and(seen, shl(calldataload(input.offset), 1))) {
                 mstore(outputOffset, calldataload(input.offset))
-                seen := or(seen, mask)
+                seen := or(seen, shl(calldataload(input.offset), 1))
                 outputOffset := add(outputOffset, increment)
             }
             input.offset := add(input.offset, increment)
@@ -657,11 +579,9 @@ contract Challenge {
 
             // *** 1 *** //
             // Check if the element has been seen; if not, store it and update the seen vector
-            mask := shl(calldataload(input.offset), 1)
-            // Check if the element has been seen; if not, store it and update the seen vector
-            if iszero(and(seen, mask)) {
+            if iszero(and(seen, shl(calldataload(input.offset), 1))) {
                 mstore(outputOffset, calldataload(input.offset))
-                seen := or(seen, mask)
+                seen := or(seen, shl(calldataload(input.offset), 1))
                 outputOffset := add(outputOffset, increment)
             }
             input.offset := add(input.offset, increment)
@@ -673,11 +593,9 @@ contract Challenge {
 
             // *** 2 *** //
             // Check if the element has been seen; if not, store it and update the seen vector
-            mask := shl(calldataload(input.offset), 1)
-            // Check if the element has been seen; if not, store it and update the seen vector
-            if iszero(and(seen, mask)) {
+            if iszero(and(seen, shl(calldataload(input.offset), 1))) {
                 mstore(outputOffset, calldataload(input.offset))
-                seen := or(seen, mask)
+                seen := or(seen, shl(calldataload(input.offset), 1))
                 outputOffset := add(outputOffset, increment)
             }
             input.offset := add(input.offset, increment)
@@ -689,11 +607,9 @@ contract Challenge {
 
             // *** 3 *** //
             // Check if the element has been seen; if not, store it and update the seen vector
-            mask := shl(calldataload(input.offset), 1)
-            // Check if the element has been seen; if not, store it and update the seen vector
-            if iszero(and(seen, mask)) {
+            if iszero(and(seen, shl(calldataload(input.offset), 1))) {
                 mstore(outputOffset, calldataload(input.offset))
-                seen := or(seen, mask)
+                seen := or(seen, shl(calldataload(input.offset), 1))
                 outputOffset := add(outputOffset, increment)
             }
             input.offset := add(input.offset, increment)
@@ -705,11 +621,9 @@ contract Challenge {
 
             // *** 4 *** //
             // Check if the element has been seen; if not, store it and update the seen vector
-            mask := shl(calldataload(input.offset), 1)
-            // Check if the element has been seen; if not, store it and update the seen vector
-            if iszero(and(seen, mask)) {
+            if iszero(and(seen, shl(calldataload(input.offset), 1))) {
                 mstore(outputOffset, calldataload(input.offset))
-                seen := or(seen, mask)
+                seen := or(seen, shl(calldataload(input.offset), 1))
                 outputOffset := add(outputOffset, increment)
             }
             input.offset := add(input.offset, increment)
@@ -721,11 +635,9 @@ contract Challenge {
 
             // *** 5 *** //
             // Check if the element has been seen; if not, store it and update the seen vector
-            mask := shl(calldataload(input.offset), 1)
-            // Check if the element has been seen; if not, store it and update the seen vector
-            if iszero(and(seen, mask)) {
+            if iszero(and(seen, shl(calldataload(input.offset), 1))) {
                 mstore(outputOffset, calldataload(input.offset))
-                seen := or(seen, mask)
+                seen := or(seen, shl(calldataload(input.offset), 1))
                 outputOffset := add(outputOffset, increment)
             }
             input.offset := add(input.offset, increment)
@@ -737,11 +649,9 @@ contract Challenge {
 
             // *** 6 *** //
             // Check if the element has been seen; if not, store it and update the seen vector
-            mask := shl(calldataload(input.offset), 1)
-            // Check if the element has been seen; if not, store it and update the seen vector
-            if iszero(and(seen, mask)) {
+            if iszero(and(seen, shl(calldataload(input.offset), 1))) {
                 mstore(outputOffset, calldataload(input.offset))
-                seen := or(seen, mask)
+                seen := or(seen, shl(calldataload(input.offset), 1))
                 outputOffset := add(outputOffset, increment)
             }
             input.offset := add(input.offset, increment)
@@ -753,11 +663,9 @@ contract Challenge {
 
             // *** 7 *** //
             // Check if the element has been seen; if not, store it and update the seen vector
-            mask := shl(calldataload(input.offset), 1)
-            // Check if the element has been seen; if not, store it and update the seen vector
-            if iszero(and(seen, mask)) {
+            if iszero(and(seen, shl(calldataload(input.offset), 1))) {
                 mstore(outputOffset, calldataload(input.offset))
-                seen := or(seen, mask)
+                seen := or(seen, shl(calldataload(input.offset), 1))
                 outputOffset := add(outputOffset, increment)
             }
             input.offset := add(input.offset, increment)
@@ -769,11 +677,9 @@ contract Challenge {
 
             // *** 8 *** //
             // Check if the element has been seen; if not, store it and update the seen vector
-            mask := shl(calldataload(input.offset), 1)
-            // Check if the element has been seen; if not, store it and update the seen vector
-            if iszero(and(seen, mask)) {
+            if iszero(and(seen, shl(calldataload(input.offset), 1))) {
                 mstore(outputOffset, calldataload(input.offset))
-                seen := or(seen, mask)
+                seen := or(seen, shl(calldataload(input.offset), 1))
                 outputOffset := add(outputOffset, increment)
             }
             input.offset := add(input.offset, increment)
@@ -785,11 +691,9 @@ contract Challenge {
 
             // *** 1 *** //
             // Check if the element has been seen; if not, store it and update the seen vector
-            mask := shl(calldataload(input.offset), 1)
-            // Check if the element has been seen; if not, store it and update the seen vector
-            if iszero(and(seen, mask)) {
+            if iszero(and(seen, shl(calldataload(input.offset), 1))) {
                 mstore(outputOffset, calldataload(input.offset))
-                seen := or(seen, mask)
+                seen := or(seen, shl(calldataload(input.offset), 1))
                 outputOffset := add(outputOffset, increment)
             }
             input.offset := add(input.offset, increment)
@@ -801,11 +705,9 @@ contract Challenge {
 
             // *** 2 *** //
             // Check if the element has been seen; if not, store it and update the seen vector
-            mask := shl(calldataload(input.offset), 1)
-            // Check if the element has been seen; if not, store it and update the seen vector
-            if iszero(and(seen, mask)) {
+            if iszero(and(seen, shl(calldataload(input.offset), 1))) {
                 mstore(outputOffset, calldataload(input.offset))
-                seen := or(seen, mask)
+                seen := or(seen, shl(calldataload(input.offset), 1))
                 outputOffset := add(outputOffset, increment)
             }
             input.offset := add(input.offset, increment)
@@ -817,11 +719,9 @@ contract Challenge {
 
             // *** 3 *** //
             // Check if the element has been seen; if not, store it and update the seen vector
-            mask := shl(calldataload(input.offset), 1)
-            // Check if the element has been seen; if not, store it and update the seen vector
-            if iszero(and(seen, mask)) {
+            if iszero(and(seen, shl(calldataload(input.offset), 1))) {
                 mstore(outputOffset, calldataload(input.offset))
-                seen := or(seen, mask)
+                seen := or(seen, shl(calldataload(input.offset), 1))
                 outputOffset := add(outputOffset, increment)
             }
             input.offset := add(input.offset, increment)
@@ -833,11 +733,9 @@ contract Challenge {
 
             // *** 4 *** //
             // Check if the element has been seen; if not, store it and update the seen vector
-            mask := shl(calldataload(input.offset), 1)
-            // Check if the element has been seen; if not, store it and update the seen vector
-            if iszero(and(seen, mask)) {
+            if iszero(and(seen, shl(calldataload(input.offset), 1))) {
                 mstore(outputOffset, calldataload(input.offset))
-                seen := or(seen, mask)
+                seen := or(seen, shl(calldataload(input.offset), 1))
                 outputOffset := add(outputOffset, increment)
             }
             input.offset := add(input.offset, increment)
@@ -849,11 +747,9 @@ contract Challenge {
 
             // *** 5 *** //
             // Check if the element has been seen; if not, store it and update the seen vector
-            mask := shl(calldataload(input.offset), 1)
-            // Check if the element has been seen; if not, store it and update the seen vector
-            if iszero(and(seen, mask)) {
+            if iszero(and(seen, shl(calldataload(input.offset), 1))) {
                 mstore(outputOffset, calldataload(input.offset))
-                seen := or(seen, mask)
+                seen := or(seen, shl(calldataload(input.offset), 1))
                 outputOffset := add(outputOffset, increment)
             }
             input.offset := add(input.offset, increment)
@@ -865,11 +761,9 @@ contract Challenge {
 
             // *** 6 *** //
             // Check if the element has been seen; if not, store it and update the seen vector
-            mask := shl(calldataload(input.offset), 1)
-            // Check if the element has been seen; if not, store it and update the seen vector
-            if iszero(and(seen, mask)) {
+            if iszero(and(seen, shl(calldataload(input.offset), 1))) {
                 mstore(outputOffset, calldataload(input.offset))
-                seen := or(seen, mask)
+                seen := or(seen, shl(calldataload(input.offset), 1))
                 outputOffset := add(outputOffset, increment)
             }
             input.offset := add(input.offset, increment)
@@ -881,11 +775,9 @@ contract Challenge {
 
             // *** 7 *** //
             // Check if the element has been seen; if not, store it and update the seen vector
-            mask := shl(calldataload(input.offset), 1)
-            // Check if the element has been seen; if not, store it and update the seen vector
-            if iszero(and(seen, mask)) {
+            if iszero(and(seen, shl(calldataload(input.offset), 1))) {
                 mstore(outputOffset, calldataload(input.offset))
-                seen := or(seen, mask)
+                seen := or(seen, shl(calldataload(input.offset), 1))
                 outputOffset := add(outputOffset, increment)
             }
             input.offset := add(input.offset, increment)
@@ -897,11 +789,9 @@ contract Challenge {
 
             // *** 8 *** //
             // Check if the element has been seen; if not, store it and update the seen vector
-            mask := shl(calldataload(input.offset), 1)
-            // Check if the element has been seen; if not, store it and update the seen vector
-            if iszero(and(seen, mask)) {
+            if iszero(and(seen, shl(calldataload(input.offset), 1))) {
                 mstore(outputOffset, calldataload(input.offset))
-                seen := or(seen, mask)
+                seen := or(seen, shl(calldataload(input.offset), 1))
                 outputOffset := add(outputOffset, increment)
             }
             input.offset := add(input.offset, increment)
@@ -913,11 +803,9 @@ contract Challenge {
 
             // *** 1 *** //
             // Check if the element has been seen; if not, store it and update the seen vector
-            mask := shl(calldataload(input.offset), 1)
-            // Check if the element has been seen; if not, store it and update the seen vector
-            if iszero(and(seen, mask)) {
+            if iszero(and(seen, shl(calldataload(input.offset), 1))) {
                 mstore(outputOffset, calldataload(input.offset))
-                seen := or(seen, mask)
+                seen := or(seen, shl(calldataload(input.offset), 1))
                 outputOffset := add(outputOffset, increment)
             }
             input.offset := add(input.offset, increment)
@@ -929,11 +817,9 @@ contract Challenge {
 
             // *** 2 *** //
             // Check if the element has been seen; if not, store it and update the seen vector
-            mask := shl(calldataload(input.offset), 1)
-            // Check if the element has been seen; if not, store it and update the seen vector
-            if iszero(and(seen, mask)) {
+            if iszero(and(seen, shl(calldataload(input.offset), 1))) {
                 mstore(outputOffset, calldataload(input.offset))
-                seen := or(seen, mask)
+                seen := or(seen, shl(calldataload(input.offset), 1))
                 outputOffset := add(outputOffset, increment)
             }
             input.offset := add(input.offset, increment)
@@ -945,11 +831,9 @@ contract Challenge {
 
             // *** 3 *** //
             // Check if the element has been seen; if not, store it and update the seen vector
-            mask := shl(calldataload(input.offset), 1)
-            // Check if the element has been seen; if not, store it and update the seen vector
-            if iszero(and(seen, mask)) {
+            if iszero(and(seen, shl(calldataload(input.offset), 1))) {
                 mstore(outputOffset, calldataload(input.offset))
-                seen := or(seen, mask)
+                seen := or(seen, shl(calldataload(input.offset), 1))
                 outputOffset := add(outputOffset, increment)
             }
             input.offset := add(input.offset, increment)
@@ -961,11 +845,9 @@ contract Challenge {
 
             // *** 4 *** //
             // Check if the element has been seen; if not, store it and update the seen vector
-            mask := shl(calldataload(input.offset), 1)
-            // Check if the element has been seen; if not, store it and update the seen vector
-            if iszero(and(seen, mask)) {
+            if iszero(and(seen, shl(calldataload(input.offset), 1))) {
                 mstore(outputOffset, calldataload(input.offset))
-                seen := or(seen, mask)
+                seen := or(seen, shl(calldataload(input.offset), 1))
                 outputOffset := add(outputOffset, increment)
             }
             input.offset := add(input.offset, increment)
@@ -977,11 +859,9 @@ contract Challenge {
 
             // *** 5 *** //
             // Check if the element has been seen; if not, store it and update the seen vector
-            mask := shl(calldataload(input.offset), 1)
-            // Check if the element has been seen; if not, store it and update the seen vector
-            if iszero(and(seen, mask)) {
+            if iszero(and(seen, shl(calldataload(input.offset), 1))) {
                 mstore(outputOffset, calldataload(input.offset))
-                seen := or(seen, mask)
+                seen := or(seen, shl(calldataload(input.offset), 1))
                 outputOffset := add(outputOffset, increment)
             }
             input.offset := add(input.offset, increment)
@@ -993,11 +873,9 @@ contract Challenge {
 
             // *** 6 *** //
             // Check if the element has been seen; if not, store it and update the seen vector
-            mask := shl(calldataload(input.offset), 1)
-            // Check if the element has been seen; if not, store it and update the seen vector
-            if iszero(and(seen, mask)) {
+            if iszero(and(seen, shl(calldataload(input.offset), 1))) {
                 mstore(outputOffset, calldataload(input.offset))
-                seen := or(seen, mask)
+                seen := or(seen, shl(calldataload(input.offset), 1))
                 outputOffset := add(outputOffset, increment)
             }
             input.offset := add(input.offset, increment)
@@ -1009,11 +887,9 @@ contract Challenge {
 
             // *** 7 *** //
             // Check if the element has been seen; if not, store it and update the seen vector
-            mask := shl(calldataload(input.offset), 1)
-            // Check if the element has been seen; if not, store it and update the seen vector
-            if iszero(and(seen, mask)) {
+            if iszero(and(seen, shl(calldataload(input.offset), 1))) {
                 mstore(outputOffset, calldataload(input.offset))
-                seen := or(seen, mask)
+                seen := or(seen, shl(calldataload(input.offset), 1))
                 outputOffset := add(outputOffset, increment)
             }
             input.offset := add(input.offset, increment)
@@ -1025,11 +901,9 @@ contract Challenge {
 
             // *** 8 *** //
             // Check if the element has been seen; if not, store it and update the seen vector
-            mask := shl(calldataload(input.offset), 1)
-            // Check if the element has been seen; if not, store it and update the seen vector
-            if iszero(and(seen, mask)) {
+            if iszero(and(seen, shl(calldataload(input.offset), 1))) {
                 mstore(outputOffset, calldataload(input.offset))
-                seen := or(seen, mask)
+                seen := or(seen, shl(calldataload(input.offset), 1))
                 outputOffset := add(outputOffset, increment)
             }
             input.offset := add(input.offset, increment)
