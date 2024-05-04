@@ -17,11 +17,12 @@ contract Challenge {
             for {} 1 {} {
                 if eq(calldatasize(), input.offset) { break }
                 let val := calldataload(input.offset)
+                let mask := shl(val, 1)
                 input.offset := add(input.offset, increment)
                 // Check if the element has been seen; if not, store it and update the seen vector
-                if iszero(and(seen, shl(val, 1))) {
+                if iszero(and(seen, mask)) {
                     mstore(outputOffset, val)
-                    seen := or(seen, shl(val, 1))
+                    seen := or(seen, mask)
                     outputOffset := add(outputOffset, increment)
                     continue
                 }
