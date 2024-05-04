@@ -11,13 +11,6 @@ module.exports = {
       optimizer: {
         enabled: true,
         runs: 10000000,
-        details: {
-          // Yul-specific optimizations
-          yul: true,
-          yulDetails: {
-            stackAllocation: true,
-          },
-        },
       },
     },
   },
