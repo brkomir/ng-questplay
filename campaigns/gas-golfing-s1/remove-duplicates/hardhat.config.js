@@ -10,7 +10,11 @@ module.exports = {
     settings: {
       optimizer: {
         enabled: true,
-        runs: 100000,
+        runs: 10000000,
+        details: {
+          // Yul-specific optimizations
+          yul: true,
+        },
       },
     },
   },
