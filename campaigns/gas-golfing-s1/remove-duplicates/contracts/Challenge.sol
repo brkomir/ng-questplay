@@ -17,22 +17,18 @@ contract Challenge {
             for {} 1 {} {
                 if eq(calldatasize(), input.offset) { break }
                 let val := calldataload(input.offset)
+                input.offset := add(input.offset, increment)
                 // Check if the element has been seen; if not, store it and update the seen vector
                 if iszero(and(seen, shl(val, 1))) {
                     mstore(outputOffset, val)
                     seen := or(seen, shl(val, 1))
                     outputOffset := add(outputOffset, increment)
-                    input.offset := add(input.offset, increment)
                     continue
                 }
-
-                input.offset := add(input.offset, increment)
             }
 
             // Set the length of the output array
             mstore(output, div(sub(outputOffset, 0xc0), 0x20))
-            // Update the free memory pointer
-            // mstore(0x40, outputOffset)
         }
     }
 }
