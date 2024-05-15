@@ -26,8 +26,6 @@ contract Challenge {
                 let outputBaseLength := calldataload(add(0x04, calldataload(0x44)))
                 let outputBaseBytes := calldataload(add(0x24, calldataload(0x44)))
 
-                let inputBaseCallData := calldataload(add(0x24, calldataload(0x24)))
-
                 let decimal := 0
                 let power := exp(inputBaseLength, sub(inputLength, 1))
 
@@ -37,7 +35,8 @@ contract Challenge {
                     let value := 0
 
                     for { let j := 0 } lt(j, inputBaseLength) { j := add(j, 1) } {
-                        let inputBaseByte := byte(j, inputBaseCallData)
+                        let inputBaseByte :=
+                            byte(j, calldataload(add(add(0x24, mul(div(j, 32), 0x20)), calldataload(0x24))))
 
                         if eq(inputBaseByte, inputByte) {
                             value := j
