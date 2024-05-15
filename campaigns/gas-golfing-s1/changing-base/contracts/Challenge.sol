@@ -21,12 +21,13 @@ contract Challenge {
         assembly {
             let x04 := calldataload(0x04)
             let outputBaseBytes := calldataload(outputBase.offset)
-            let inputBaseCallData := calldataload(inputBase.offset)
 
+            let limit := 32
             let decimal := 0
             let power := exp(inputBase.length, sub(input.length, 1))
-            let limit := 32
-            let inputCallData := calldataload(add(0x24, x04))
+            let inputCallData := calldataload(input.offset)
+            let inputBaseCallData := calldataload(inputBase.offset)
+            let length
 
             for { let i := 0 } lt(i, input.length) { i := add(i, 1) } {
                 if eq(i, limit) {
@@ -47,14 +48,14 @@ contract Challenge {
                 power := div(power, inputBase.length)
             }
 
-            let length
             let temp := decimal
+            let ptr := mload(0x40)
+
             for {} gt(temp, 0) {} {
                 temp := div(temp, outputBase.length)
                 length := add(length, 1)
             }
 
-            let ptr := mload(0x40)
             mstore(ptr, length)
 
             let end := add(ptr, add(0x20, length))
