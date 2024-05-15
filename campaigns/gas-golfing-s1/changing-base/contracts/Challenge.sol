@@ -13,7 +13,7 @@ contract Challenge {
     // 3031323334353637383900000000000000000000000000000000000000000000 // 0xc4
     // 0000000000000000000000000000000000000000000000000000000000000002 // 0xe4
     // 3031000000000000000000000000000000000000000000000000000000000000 // 0x104
-    function transmuteBase(string calldata input, string calldata inputBase, string calldata outputBase)
+    function transmuteBase(string calldata, string calldata, string calldata)
         public
         pure
         returns (string memory output)
@@ -21,26 +21,22 @@ contract Challenge {
         unchecked {
             assembly {
                 let x04 := calldataload(0x04)
-                let outputBaseBytes := calldataload(outputBase.offset)
-                let inputBaseCallData := calldataload(inputBase.offset)
+                let inputLength := calldataload(add(0x04, x04))
+                let inputBaseLength := calldataload(add(0x04, calldataload(0x24)))
+                let outputBaseLength := calldataload(add(0x04, calldataload(0x44)))
+                let outputBaseBytes := calldataload(add(0x24, calldataload(0x44)))
 
-                let inputCallData := calldataload(add(0x24, x04))
+                let inputBaseCallData := calldataload(add(0x24, calldataload(0x24)))
 
                 let decimal := 0
-                let power := exp(inputBase.length, sub(input.length, 1))
-                let inputSize := 32
+                let power := exp(inputBaseLength, sub(inputLength, 1))
 
-                for { let i := 0 } lt(i, input.length) { i := add(i, 1) } {
-                    if eq(i, inputSize) {
-                        inputCallData := calldataload(add(add(0x24, mul(div(i, 32), 0x20)), x04))
-                        inputSize := add(inputSize, 32)
-                    }
-
+                for { let i := 0 } lt(i, inputLength) { i := add(i, 1) } {
+                    let inputCallData := calldataload(add(add(0x24, mul(div(i, 32), 0x20)), x04))
                     let inputByte := byte(mod(i, 32), inputCallData)
                     let value := 0
-                    let baseSize := 32
 
-                    for { let j := 0 } lt(j, inputBase.length) { j := add(j, 1) } {
+                    for { let j := 0 } lt(j, inputBaseLength) { j := add(j, 1) } {
                         let inputBaseByte := byte(j, inputBaseCallData)
 
                         if eq(inputBaseByte, inputByte) {
@@ -50,13 +46,13 @@ contract Challenge {
                     }
 
                     decimal := add(decimal, mul(value, power))
-                    power := div(power, inputBase.length)
+                    power := div(power, inputBaseLength)
                 }
 
                 let length
                 let temp := decimal
                 for {} gt(temp, 0) {} {
-                    temp := div(temp, outputBase.length)
+                    temp := div(temp, outputBaseLength)
                     length := add(length, 1)
                 }
 
@@ -66,11 +62,11 @@ contract Challenge {
                 let end := add(ptr, add(0x20, length))
 
                 for {} gt(decimal, 0) {} {
-                    let remainder := mod(decimal, outputBase.length)
+                    let remainder := mod(decimal, outputBaseLength)
                     let valByte := byte(0, shl(mul(remainder, 8), outputBaseBytes))
                     end := sub(end, 1)
                     mstore8(end, valByte)
-                    decimal := div(decimal, outputBase.length)
+                    decimal := div(decimal, outputBaseLength)
                 }
 
                 mstore(0x40, add(ptr, 0x80))
