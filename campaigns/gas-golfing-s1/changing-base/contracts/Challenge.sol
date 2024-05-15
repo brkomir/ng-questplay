@@ -13,65 +13,61 @@ contract Challenge {
     // 3031323334353637383900000000000000000000000000000000000000000000 // 0xc4
     // 0000000000000000000000000000000000000000000000000000000000000002 // 0xe4
     // 3031000000000000000000000000000000000000000000000000000000000000 // 0x104
-    function transmuteBase(string calldata, string calldata, string calldata)
+    function transmuteBase(string calldata input, string calldata inputBase, string calldata outputBase)
         public
         pure
         returns (string memory output)
     {
-        unchecked {
-            assembly {
-                let x04 := calldataload(0x04)
-                let inputLength := calldataload(add(0x04, x04))
-                let inputBaseLength := calldataload(add(0x04, calldataload(0x24)))
-                let outputBaseLength := calldataload(add(0x04, calldataload(0x44)))
-                let outputBaseBytes := calldataload(add(0x24, calldataload(0x44)))
+        assembly {
+            let x04 := calldataload(0x04)
+            let outputBaseBytes := calldataload(outputBase.offset)
+            let inputBaseCallData := calldataload(inputBase.offset)
 
-                let decimal := 0
-                let power := exp(inputBaseLength, sub(inputLength, 1))
+            let decimal := 0
+            let power := exp(inputBase.length, sub(input.length, 1))
+            let limit := 32
+            let inputCallData := calldataload(add(0x24, x04))
 
-                for { let i := 0 } lt(i, inputLength) { i := add(i, 1) } {
-                    let inputCallData := calldataload(add(add(0x24, mul(div(i, 32), 0x20)), x04))
-                    let inputByte := byte(mod(i, 32), inputCallData)
-                    let value := 0
+            for { let i := 0 } lt(i, input.length) { i := add(i, 1) } {
+                if eq(i, limit) {
+                    limit := add(limit, 32)
+                    inputCallData := calldataload(add(add(0x24, mul(div(i, 32), 0x20)), x04))
+                }
+                let inputByte := byte(mod(i, 32), inputCallData)
+                let value := 0
 
-                    for { let j := 0 } lt(j, inputBaseLength) { j := add(j, 1) } {
-                        let inputBaseByte :=
-                            byte(j, calldataload(add(add(0x24, mul(div(j, 32), 0x20)), calldataload(0x24))))
-
-                        if eq(inputBaseByte, inputByte) {
-                            value := j
-                            break
-                        }
+                for { let j := 0 } lt(j, inputBase.length) { j := add(j, 1) } {
+                    if eq(byte(j, inputBaseCallData), inputByte) {
+                        value := j
+                        break
                     }
-
-                    decimal := add(decimal, mul(value, power))
-                    power := div(power, inputBaseLength)
                 }
 
-                let length
-                let temp := decimal
-                for {} gt(temp, 0) {} {
-                    temp := div(temp, outputBaseLength)
-                    length := add(length, 1)
-                }
-
-                let ptr := mload(0x40)
-                mstore(ptr, length)
-
-                let end := add(ptr, add(0x20, length))
-
-                for {} gt(decimal, 0) {} {
-                    let remainder := mod(decimal, outputBaseLength)
-                    let valByte := byte(0, shl(mul(remainder, 8), outputBaseBytes))
-                    end := sub(end, 1)
-                    mstore8(end, valByte)
-                    decimal := div(decimal, outputBaseLength)
-                }
-
-                mstore(0x40, add(ptr, 0x80))
-
-                output := ptr
+                decimal := add(decimal, mul(value, power))
+                power := div(power, inputBase.length)
             }
+
+            let length
+            let temp := decimal
+            for {} gt(temp, 0) {} {
+                temp := div(temp, outputBase.length)
+                length := add(length, 1)
+            }
+
+            let ptr := mload(0x40)
+            mstore(ptr, length)
+
+            let end := add(ptr, add(0x20, length))
+
+            mstore(0x40, add(ptr, add(0x20, end)))
+
+            for {} gt(decimal, 0) {} {
+                end := sub(end, 1)
+                mstore8(end, byte(mod(decimal, outputBase.length), outputBaseBytes))
+                decimal := div(decimal, outputBase.length)
+            }
+
+            output := ptr
         }
     }
 }
