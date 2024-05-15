@@ -24,13 +24,21 @@ contract Challenge {
                 let outputBaseBytes := calldataload(outputBase.offset)
                 let inputBaseCallData := calldataload(inputBase.offset)
 
+                let inputCallData := calldataload(add(0x24, x04))
+
                 let decimal := 0
                 let power := exp(inputBase.length, sub(input.length, 1))
+                let inputSize := 32
 
                 for { let i := 0 } lt(i, input.length) { i := add(i, 1) } {
-                    let inputCallData := calldataload(add(add(0x24, mul(div(i, 32), 0x20)), x04))
+                    if eq(i, inputSize) {
+                        inputCallData := calldataload(add(add(0x24, mul(div(i, 32), 0x20)), x04))
+                        inputSize := add(inputSize, 32)
+                    }
+
                     let inputByte := byte(mod(i, 32), inputCallData)
                     let value := 0
+                    let baseSize := 32
 
                     for { let j := 0 } lt(j, inputBase.length) { j := add(j, 1) } {
                         let inputBaseByte := byte(j, inputBaseCallData)
