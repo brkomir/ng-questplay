@@ -1,8 +1,6 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.19;
 
-import "hardhat/console.sol";
-
 // Chess pieces:
 // ♔, ♕, ♖, ♗, ♘, ♙, ♚, ♛, ♜, ♝, ♞, ♟
 // Board characters:
@@ -136,19 +134,21 @@ contract Challenge {
         view
         returns (uint256 inc, uint256 sinc)
     {
-        uint256 remainder = i % 4;
-        if (remainder == mod) {
-            result[i] = 0x7c;
-        } else {
-            result[i] = 0xe2;
-            bytes1 value = stored[index];
-            if (value == 0xa0 || value == 0xa1) result[++i] = 0x96;
-            else result[++i] = 0x99;
-            result[++i] = value;
-            index++;
-        }
+        unchecked {
+            uint256 remainder = i % 4;
+            if (remainder == mod) {
+                result[i] = 0x7c;
+            } else {
+                result[i] = 0xe2;
+                bytes1 value = stored[index];
+                if (value == 0xa0 || value == 0xa1) result[++i] = 0x96;
+                else result[++i] = 0x99;
+                result[++i] = value;
+                index++;
+            }
 
-        return (i, index);
+            return (i, index);
+        }
     }
 
     function getBoard(bytes32 id) external view returns (string memory) {
