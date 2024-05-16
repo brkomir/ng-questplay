@@ -7,6 +7,7 @@ pragma solidity ^0.8.19;
 // |, ■, □, \n
 
 // 0x0000000000000000000000000000000000000000000000000000000000000001
+// 0x7ce296a07ce296a17ce296a07ce299997ce2999d7ce2999c7ce296a07ce2999a
 
 // input example:
 // |♜|♞|♝|♛|♚|♝|♞|♜|\n|♟|♟|♟|♟|♟|♟|♟|♟|\n|■|□|■|□|■|□|■|□|\n|□|■|□|■|□|■|□|■|\n|■|□|■|□|■|□|■|□|\n|□|■|□|■|□|■|□|■|\n|♙|♙|♙|♙|♙|♙|♙|♙|\n|♖|♘|♗|♕|♔|♗|♘|♖|
@@ -58,48 +59,69 @@ contract Challenge {
      * @param board  The board to record as a string containing UTF-8 characters.
      */
     function recordBoard(bytes32 id, string calldata board) external {
-        bytes memory boardBytes = bytes(board);
         bytes memory stored = new bytes(64);
-        uint256 index = 0;
+        assembly {
+            let index
+            let halfBoard
 
-        for (uint256 i = 3; i < 33; i += 4) {
-            stored[index] = boardBytes[i];
-            index++;
-        }
+            let word := calldataload(board.offset)
 
-        for (uint256 i = 37; i < 67; i += 4) {
-            stored[index] = boardBytes[i];
-            index++;
-        }
+            for { let i := 3 } lt(i, 33) { i := add(i, 4) } {
+                halfBoard := or(shl(8, halfBoard), byte(i, word))
+                index := add(index, 1)
+            }
 
-        for (uint256 i = 71; i < 101; i += 4) {
-            stored[index] = boardBytes[i];
-            index++;
-        }
+            word := calldataload(add(board.offset, 34))
 
-        for (uint256 i = 105; i < 135; i += 4) {
-            stored[index] = boardBytes[i];
-            index++;
-        }
+            for { let i := 37 } lt(i, 67) { i := add(i, 4) } {
+                halfBoard := or(shl(8, halfBoard), byte(sub(i, 34), word))
+                index := add(index, 1)
+            }
 
-        for (uint256 i = 139; i < 169; i += 4) {
-            stored[index] = boardBytes[i];
-            index++;
-        }
+            word := calldataload(add(board.offset, 68))
 
-        for (uint256 i = 173; i < 203; i += 4) {
-            stored[index] = boardBytes[i];
-            index++;
-        }
+            for { let i := 71 } lt(i, 101) { i := add(i, 4) } {
+                halfBoard := or(shl(8, halfBoard), byte(sub(i, 68), word))
+                index := add(index, 1)
+            }
 
-        for (uint256 i = 207; i < 237; i += 4) {
-            stored[index] = boardBytes[i];
-            index++;
-        }
+            word := calldataload(add(board.offset, 102))
 
-        for (uint256 i = 241; i < 271; i += 4) {
-            stored[index] = boardBytes[i];
-            index++;
+            for { let i := 105 } lt(i, 135) { i := add(i, 4) } {
+                halfBoard := or(shl(8, halfBoard), byte(sub(i, 102), word))
+                index := add(index, 1)
+            }
+
+            mstore(add(stored, 0x20), halfBoard)
+            halfBoard := 0
+
+            word := calldataload(add(board.offset, 136))
+
+            for { let i := 139 } lt(i, 169) { i := add(i, 4) } {
+                halfBoard := or(shl(8, halfBoard), byte(sub(i, 136), word))
+                index := add(index, 1)
+            }
+
+            word := calldataload(add(board.offset, 170))
+
+            for { let i := 173 } lt(i, 203) { i := add(i, 4) } {
+                halfBoard := or(shl(8, halfBoard), byte(sub(i, 170), word))
+                index := add(index, 1)
+            }
+
+            word := calldataload(add(board.offset, 204))
+
+            for { let i := 207 } lt(i, 237) { i := add(i, 4) } {
+                halfBoard := or(shl(8, halfBoard), byte(sub(i, 204), word))
+                index := add(index, 1)
+            }
+
+            word := calldataload(add(board.offset, 238))
+            for { let i := 241 } lt(i, 271) { i := add(i, 4) } {
+                halfBoard := or(shl(8, halfBoard), byte(sub(i, 238), word))
+                index := add(index, 1)
+            }
+            mstore(add(stored, 0x40), halfBoard)
         }
 
         boards[id] = stored;
