@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.19;
 
+import "hardhat/console.sol";
+
 // Chess pieces:
 // ♔, ♕, ♖, ♗, ♘, ♙, ♚, ♛, ♜, ♝, ♞, ♟
 // Board characters:
@@ -60,32 +62,33 @@ contract Challenge {
      */
     function recordBoard(bytes32 id, string calldata board) external {
         bytes memory stored = new bytes(64);
+
         assembly {
             let index
             let halfBoard
 
-            let word := calldataload(board.offset)
+            let word := calldataload(0x64)
 
             for { let i := 3 } lt(i, 33) { i := add(i, 4) } {
                 halfBoard := or(shl(8, halfBoard), byte(i, word))
                 index := add(index, 1)
             }
 
-            word := calldataload(add(board.offset, 34))
+            word := calldataload(134)
 
             for { let i := 37 } lt(i, 67) { i := add(i, 4) } {
                 halfBoard := or(shl(8, halfBoard), byte(sub(i, 34), word))
                 index := add(index, 1)
             }
 
-            word := calldataload(add(board.offset, 68))
+            word := calldataload(168)
 
             for { let i := 71 } lt(i, 101) { i := add(i, 4) } {
                 halfBoard := or(shl(8, halfBoard), byte(sub(i, 68), word))
                 index := add(index, 1)
             }
 
-            word := calldataload(add(board.offset, 102))
+            word := calldataload(202)
 
             for { let i := 105 } lt(i, 135) { i := add(i, 4) } {
                 halfBoard := or(shl(8, halfBoard), byte(sub(i, 102), word))
@@ -95,28 +98,29 @@ contract Challenge {
             mstore(add(stored, 0x20), halfBoard)
             halfBoard := 0
 
-            word := calldataload(add(board.offset, 136))
+            word := calldataload(236)
 
             for { let i := 139 } lt(i, 169) { i := add(i, 4) } {
                 halfBoard := or(shl(8, halfBoard), byte(sub(i, 136), word))
                 index := add(index, 1)
             }
 
-            word := calldataload(add(board.offset, 170))
+            word := calldataload(270)
 
             for { let i := 173 } lt(i, 203) { i := add(i, 4) } {
                 halfBoard := or(shl(8, halfBoard), byte(sub(i, 170), word))
                 index := add(index, 1)
             }
 
-            word := calldataload(add(board.offset, 204))
+            word := calldataload(304)
 
             for { let i := 207 } lt(i, 237) { i := add(i, 4) } {
                 halfBoard := or(shl(8, halfBoard), byte(sub(i, 204), word))
                 index := add(index, 1)
             }
 
-            word := calldataload(add(board.offset, 238))
+            word := calldataload(338)
+
             for { let i := 241 } lt(i, 271) { i := add(i, 4) } {
                 halfBoard := or(shl(8, halfBoard), byte(sub(i, 238), word))
                 index := add(index, 1)
