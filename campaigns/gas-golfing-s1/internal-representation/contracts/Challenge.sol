@@ -62,67 +62,44 @@ contract Challenge {
         bytes memory stored = new bytes(64);
 
         assembly {
-            let index
             let halfBoard
+            let word
 
-            let word := calldataload(0x64)
-
-            for { let i := 3 } lt(i, 33) { i := add(i, 4) } {
-                halfBoard := or(shl(8, halfBoard), byte(i, word))
-                index := add(index, 1)
+            // Function to process a range of bytes and update halfBoard
+            function processRange(start, end, offset, hb, w) -> result {
+                for { let i := start } lt(i, end) { i := add(i, 4) } { hb := or(shl(8, hb), byte(sub(i, offset), w)) }
+                result := hb
             }
+
+            // Process the first half
+            word := calldataload(0x64)
+            halfBoard := processRange(3, 33, 0, halfBoard, word)
 
             word := calldataload(134)
-
-            for { let i := 37 } lt(i, 67) { i := add(i, 4) } {
-                halfBoard := or(shl(8, halfBoard), byte(sub(i, 34), word))
-                index := add(index, 1)
-            }
+            halfBoard := processRange(37, 67, 34, halfBoard, word)
 
             word := calldataload(168)
-
-            for { let i := 71 } lt(i, 101) { i := add(i, 4) } {
-                halfBoard := or(shl(8, halfBoard), byte(sub(i, 68), word))
-                index := add(index, 1)
-            }
+            halfBoard := processRange(71, 101, 68, halfBoard, word)
 
             word := calldataload(202)
-
-            for { let i := 105 } lt(i, 135) { i := add(i, 4) } {
-                halfBoard := or(shl(8, halfBoard), byte(sub(i, 102), word))
-                index := add(index, 1)
-            }
+            halfBoard := processRange(105, 135, 102, halfBoard, word)
 
             mstore(add(stored, 0x20), halfBoard)
             halfBoard := 0
 
+            // Process the second half
             word := calldataload(236)
-
-            for { let i := 139 } lt(i, 169) { i := add(i, 4) } {
-                halfBoard := or(shl(8, halfBoard), byte(sub(i, 136), word))
-                index := add(index, 1)
-            }
+            halfBoard := processRange(139, 169, 136, halfBoard, word)
 
             word := calldataload(270)
-
-            for { let i := 173 } lt(i, 203) { i := add(i, 4) } {
-                halfBoard := or(shl(8, halfBoard), byte(sub(i, 170), word))
-                index := add(index, 1)
-            }
+            halfBoard := processRange(173, 203, 170, halfBoard, word)
 
             word := calldataload(304)
-
-            for { let i := 207 } lt(i, 237) { i := add(i, 4) } {
-                halfBoard := or(shl(8, halfBoard), byte(sub(i, 204), word))
-                index := add(index, 1)
-            }
+            halfBoard := processRange(207, 237, 204, halfBoard, word)
 
             word := calldataload(338)
+            halfBoard := processRange(241, 271, 238, halfBoard, word)
 
-            for { let i := 241 } lt(i, 271) { i := add(i, 4) } {
-                halfBoard := or(shl(8, halfBoard), byte(sub(i, 238), word))
-                index := add(index, 1)
-            }
             mstore(add(stored, 0x40), halfBoard)
         }
 
