@@ -62,39 +62,56 @@ contract Challenge {
         bytes memory stored; // = new bytes(64);
 
         assembly {
-            function doHardWork(start, offset) {
-                let result
-                let cd := calldataload(start)
-                for { let i := 3 } lt(i, 33) {} {
-                    result := or(shl(8, result), byte(i, cd))
-                    i := add(i, 4)
-                }
-                cd := calldataload(add(start, 34))
-                for { let i := 3 } lt(i, 33) {} {
-                    result := or(shl(8, result), byte(i, cd))
-                    i := add(i, 4)
-                }
-                cd := calldataload(add(start, 68))
-                for { let i := 3 } lt(i, 33) {} {
-                    result := or(shl(8, result), byte(i, cd))
-                    i := add(i, 4)
-                }
-                cd := calldataload(add(start, 102))
-                for { let i := 3 } lt(i, 33) {} {
-                    result := or(shl(8, result), byte(i, cd))
-                    i := add(i, 4)
-                }
-
-                mstore(offset, result)
-            }
-
             stored := mload(0x40)
             mstore(stored, 0x40)
 
-            doHardWork(100, add(stored, 0x20))
-            doHardWork(236, add(stored, 0x40))
+            let cd := calldataload(100)
+            let result := byte(3, cd)
 
-            mstore(0x40, add(stored, 0x60))
+            for { let i := 7 } lt(i, 33) {} {
+                result := or(shl(8, result), byte(i, cd))
+                i := add(i, 4)
+            }
+            cd := calldataload(134)
+            for { let i := 3 } lt(i, 33) {} {
+                result := or(shl(8, result), byte(i, cd))
+                i := add(i, 4)
+            }
+            cd := calldataload(168)
+            for { let i := 3 } lt(i, 33) {} {
+                result := or(shl(8, result), byte(i, cd))
+                i := add(i, 4)
+            }
+            cd := calldataload(202)
+            for { let i := 3 } lt(i, 33) {} {
+                result := or(shl(8, result), byte(i, cd))
+                i := add(i, 4)
+            }
+
+            mstore(add(stored, 0x20), result)
+
+            cd := calldataload(236)
+            for { let i := 3 } lt(i, 33) {} {
+                result := or(shl(8, result), byte(i, cd))
+                i := add(i, 4)
+            }
+            cd := calldataload(270)
+            for { let i := 3 } lt(i, 33) {} {
+                result := or(shl(8, result), byte(i, cd))
+                i := add(i, 4)
+            }
+            cd := calldataload(304)
+            for { let i := 3 } lt(i, 33) {} {
+                result := or(shl(8, result), byte(i, cd))
+                i := add(i, 4)
+            }
+            cd := calldataload(338)
+            for { let i := 3 } lt(i, 33) {} {
+                result := or(shl(8, result), byte(i, cd))
+                i := add(i, 4)
+            }
+
+            mstore(add(stored, 0x40), result)
         }
 
         boards[id] = stored;
