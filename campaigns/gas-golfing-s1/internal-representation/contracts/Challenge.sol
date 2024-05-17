@@ -59,64 +59,42 @@ contract Challenge {
      * @param board  The board to record as a string containing UTF-8 characters.
      */
     function recordBoard(bytes32 id, string calldata board) external {
-        bytes memory stored = new bytes(64);
+        bytes memory stored; // = new bytes(64);
 
         assembly {
-            let halfBoard
+            function doHardWork(start, offset) {
+                let result
+                let cd := calldataload(start)
+                for { let i := 3 } lt(i, 33) {} {
+                    result := or(shl(8, result), byte(i, cd))
+                    i := add(i, 4)
+                }
+                cd := calldataload(add(start, 34))
+                for { let i := 3 } lt(i, 33) {} {
+                    result := or(shl(8, result), byte(i, cd))
+                    i := add(i, 4)
+                }
+                cd := calldataload(add(start, 68))
+                for { let i := 3 } lt(i, 33) {} {
+                    result := or(shl(8, result), byte(i, cd))
+                    i := add(i, 4)
+                }
+                cd := calldataload(add(start, 102))
+                for { let i := 3 } lt(i, 33) {} {
+                    result := or(shl(8, result), byte(i, cd))
+                    i := add(i, 4)
+                }
 
-            let word := calldataload(100)
-
-            for { let i := 3 } lt(i, 33) {} {
-                halfBoard := or(shl(8, halfBoard), byte(i, word))
-                i := add(i, 4)
+                mstore(offset, result)
             }
 
-            word := calldataload(134)
+            stored := mload(0x40)
+            mstore(stored, 0x40)
 
-            for { let i := 37 } lt(i, 67) { i := add(i, 4) } {
-                halfBoard := or(shl(8, halfBoard), byte(sub(i, 34), word))
-            }
+            doHardWork(100, add(stored, 0x20))
+            doHardWork(236, add(stored, 0x40))
 
-            word := calldataload(168)
-
-            for { let i := 71 } lt(i, 101) { i := add(i, 4) } {
-                halfBoard := or(shl(8, halfBoard), byte(sub(i, 68), word))
-            }
-
-            word := calldataload(202)
-
-            for { let i := 105 } lt(i, 135) { i := add(i, 4) } {
-                halfBoard := or(shl(8, halfBoard), byte(sub(i, 102), word))
-            }
-
-            mstore(add(stored, 0x20), halfBoard)
-            halfBoard := 0
-
-            word := calldataload(236)
-
-            for { let i := 139 } lt(i, 169) { i := add(i, 4) } {
-                halfBoard := or(shl(8, halfBoard), byte(sub(i, 136), word))
-            }
-
-            word := calldataload(270)
-
-            for { let i := 173 } lt(i, 203) { i := add(i, 4) } {
-                halfBoard := or(shl(8, halfBoard), byte(sub(i, 170), word))
-            }
-
-            word := calldataload(304)
-
-            for { let i := 207 } lt(i, 237) { i := add(i, 4) } {
-                halfBoard := or(shl(8, halfBoard), byte(sub(i, 204), word))
-            }
-
-            word := calldataload(338)
-
-            for { let i := 241 } lt(i, 271) { i := add(i, 4) } {
-                halfBoard := or(shl(8, halfBoard), byte(sub(i, 238), word))
-            }
-
-            mstore(add(stored, 0x40), halfBoard)
+            mstore(0x40, add(stored, 0x60))
         }
 
         boards[id] = stored;
