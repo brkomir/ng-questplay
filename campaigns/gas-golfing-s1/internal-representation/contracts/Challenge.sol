@@ -63,54 +63,92 @@ contract Challenge {
     mapping(bytes32 => bytes32) private boards;
 
     function recordBoard(bytes32 id, string calldata) external {
-        bytes32 result;
         assembly {
+            let x4 := 4
+            let mask := 0x0f
             let cd := calldataload(100)
-            result := and(0xf, and(0xf, byte(3, cd)))
+            let result := or(shl(x4, 0), and(mask, byte(3, cd)))
+            result := or(shl(x4, result), and(mask, byte(7, cd)))
+            result := or(shl(x4, result), and(mask, byte(11, cd)))
+            result := or(shl(x4, result), and(mask, byte(15, cd)))
+            result := or(shl(x4, result), and(mask, byte(19, cd)))
+            result := or(shl(x4, result), and(mask, byte(23, cd)))
+            result := or(shl(x4, result), and(mask, byte(27, cd)))
+            result := or(shl(x4, result), and(mask, byte(31, cd)))
 
-            for { let i := 7 } lt(i, 33) {} {
-                result := or(shl(4, result), and(0xf, byte(i, cd)))
-                i := add(i, 4)
-            }
             cd := calldataload(134)
-            for { let i := 3 } lt(i, 33) {} {
-                result := or(shl(4, result), and(0xf, byte(i, cd)))
-                i := add(i, 4)
-            }
+            result := or(shl(x4, result), and(mask, byte(3, cd)))
+            result := or(shl(x4, result), and(mask, byte(7, cd)))
+            result := or(shl(x4, result), and(mask, byte(11, cd)))
+            result := or(shl(x4, result), and(mask, byte(15, cd)))
+            result := or(shl(x4, result), and(mask, byte(19, cd)))
+            result := or(shl(x4, result), and(mask, byte(23, cd)))
+            result := or(shl(x4, result), and(mask, byte(27, cd)))
+            result := or(shl(x4, result), and(mask, byte(31, cd)))
+
             cd := calldataload(168)
-            for { let i := 3 } lt(i, 33) {} {
-                result := or(shl(4, result), and(0xf, byte(i, cd)))
-                i := add(i, 4)
-            }
+            result := or(shl(x4, result), and(mask, byte(3, cd)))
+            result := or(shl(x4, result), and(mask, byte(7, cd)))
+            result := or(shl(x4, result), and(mask, byte(11, cd)))
+            result := or(shl(x4, result), and(mask, byte(15, cd)))
+            result := or(shl(x4, result), and(mask, byte(19, cd)))
+            result := or(shl(x4, result), and(mask, byte(23, cd)))
+            result := or(shl(x4, result), and(mask, byte(27, cd)))
+            result := or(shl(x4, result), and(mask, byte(31, cd)))
+
             cd := calldataload(202)
-            for { let i := 3 } lt(i, 33) {} {
-                result := or(shl(4, result), and(0xf, byte(i, cd)))
-                i := add(i, 4)
-            }
+            result := or(shl(x4, result), and(mask, byte(3, cd)))
+            result := or(shl(x4, result), and(mask, byte(7, cd)))
+            result := or(shl(x4, result), and(mask, byte(11, cd)))
+            result := or(shl(x4, result), and(mask, byte(15, cd)))
+            result := or(shl(x4, result), and(mask, byte(19, cd)))
+            result := or(shl(x4, result), and(mask, byte(23, cd)))
+            result := or(shl(x4, result), and(mask, byte(27, cd)))
+            result := or(shl(x4, result), and(mask, byte(31, cd)))
 
             cd := calldataload(236)
-            for { let i := 3 } lt(i, 33) {} {
-                result := or(shl(4, result), and(0xf, byte(i, cd)))
-                i := add(i, 4)
-            }
-            cd := calldataload(270)
-            for { let i := 3 } lt(i, 33) {} {
-                result := or(shl(4, result), and(0xf, byte(i, cd)))
-                i := add(i, 4)
-            }
-            cd := calldataload(304)
-            for { let i := 3 } lt(i, 33) {} {
-                result := or(shl(4, result), and(0xf, byte(i, cd)))
-                i := add(i, 4)
-            }
-            cd := calldataload(338)
-            for { let i := 3 } lt(i, 33) {} {
-                result := or(shl(4, result), and(0xf, byte(i, cd)))
-                i := add(i, 4)
-            }
-        }
+            result := or(shl(x4, result), and(mask, byte(3, cd)))
+            result := or(shl(x4, result), and(mask, byte(7, cd)))
+            result := or(shl(x4, result), and(mask, byte(11, cd)))
+            result := or(shl(x4, result), and(mask, byte(15, cd)))
+            result := or(shl(x4, result), and(mask, byte(19, cd)))
+            result := or(shl(x4, result), and(mask, byte(23, cd)))
+            result := or(shl(x4, result), and(mask, byte(27, cd)))
+            result := or(shl(x4, result), and(mask, byte(31, cd)))
 
-        boards[id] = result;
+            cd := calldataload(270)
+            result := or(shl(x4, result), and(mask, byte(3, cd)))
+            result := or(shl(x4, result), and(mask, byte(7, cd)))
+            result := or(shl(x4, result), and(mask, byte(11, cd)))
+            result := or(shl(x4, result), and(mask, byte(15, cd)))
+            result := or(shl(x4, result), and(mask, byte(19, cd)))
+            result := or(shl(x4, result), and(mask, byte(23, cd)))
+            result := or(shl(x4, result), and(mask, byte(27, cd)))
+            result := or(shl(x4, result), and(mask, byte(31, cd)))
+
+            cd := calldataload(304)
+            result := or(shl(x4, result), and(mask, byte(3, cd)))
+            result := or(shl(x4, result), and(mask, byte(7, cd)))
+            result := or(shl(x4, result), and(mask, byte(11, cd)))
+            result := or(shl(x4, result), and(mask, byte(15, cd)))
+            result := or(shl(x4, result), and(mask, byte(19, cd)))
+            result := or(shl(x4, result), and(mask, byte(23, cd)))
+            result := or(shl(x4, result), and(mask, byte(27, cd)))
+            result := or(shl(x4, result), and(mask, byte(31, cd)))
+
+            cd := calldataload(338)
+            result := or(shl(x4, result), and(mask, byte(3, cd)))
+            result := or(shl(x4, result), and(mask, byte(7, cd)))
+            result := or(shl(x4, result), and(mask, byte(11, cd)))
+            result := or(shl(x4, result), and(mask, byte(15, cd)))
+            result := or(shl(x4, result), and(mask, byte(19, cd)))
+            result := or(shl(x4, result), and(mask, byte(23, cd)))
+            result := or(shl(x4, result), and(mask, byte(27, cd)))
+            result := or(shl(x4, result), and(mask, byte(31, cd)))
+
+            mstore(0x00, id)
+            sstore(keccak256(0x00, 0x40), result)
+        }
     }
 
     function updateResult(uint256 i, uint256 mod, bytes memory result, bytes32 stored, uint256 index)
