@@ -9,6 +9,15 @@ pragma solidity ^0.8.19;
 // 0x0000000000000000000000000000000000000000000000000000000000000001
 // 0x7ce296a07ce296a17ce296a07ce299997ce2999d7ce2999c7ce296a07ce2999a
 
+// 7ce2999c7ce2999e7ce2999d7ce2999b7ce2999a7ce2999d7ce2999e7ce2999c7c0a
+// 7ce2999f7ce2999f7ce2999f7ce2999f7ce2999f7ce2999f7ce2999f7ce2999f7c0a
+// 7ce296907ce296917ce296907ce296917ce296907ce296917ce296907ce296917c0a
+// 7ce299917ce299907ce299917ce299907ce299917ce299907ce299917ce299907c0a
+// 7ce296907ce296917ce296907ce296917ce296907ce296917ce296907ce296917c0a
+// 7ce299917ce299907ce299917ce299907ce299917ce299907ce299917ce299907c0a
+// 7ce299997ce299997ce299997ce299997ce299997ce299997ce299997ce299997c0a
+// 7ce299967ce299987ce299977ce299957ce299947ce299977ce299987ce299967c
+
 // input example:
 // |♜|♞|♝|♛|♚|♝|♞|♜|\n|♟|♟|♟|♟|♟|♟|♟|♟|\n|■|□|■|□|■|□|■|□|\n|□|■|□|■|□|■|□|■|\n|■|□|■|□|■|□|■|□|\n|□|■|□|■|□|■|□|■|\n|♙|♙|♙|♙|♙|♙|♙|♙|\n|♖|♘|♗|♕|♔|♗|♘|♖|
 
@@ -51,75 +60,62 @@ pragma solidity ^0.8.19;
 
 contract Challenge {
     // Mapping from board ID to board string
-    mapping(bytes32 => bytes) private boards;
+    mapping(bytes32 => bytes32) private boards;
 
-    /**
-     * @dev Record a board with a given id.
-     * @param id  The id of the board.
-     * @param board  The board to record as a string containing UTF-8 characters.
-     */
-    function recordBoard(bytes32 id, string calldata board) external {
-        bytes memory stored; // = new bytes(64);
-
+    function recordBoard(bytes32 id, string calldata) external {
+        bytes32 result;
         assembly {
-            stored := mload(0x40)
-            mstore(stored, 0x40)
-
             let cd := calldataload(100)
-            let result := byte(3, cd)
+            result := and(0xf, and(0xf, byte(3, cd)))
 
             for { let i := 7 } lt(i, 33) {} {
-                result := or(shl(8, result), byte(i, cd))
+                result := or(shl(4, result), and(0xf, byte(i, cd)))
                 i := add(i, 4)
             }
             cd := calldataload(134)
             for { let i := 3 } lt(i, 33) {} {
-                result := or(shl(8, result), byte(i, cd))
+                result := or(shl(4, result), and(0xf, byte(i, cd)))
                 i := add(i, 4)
             }
             cd := calldataload(168)
             for { let i := 3 } lt(i, 33) {} {
-                result := or(shl(8, result), byte(i, cd))
+                result := or(shl(4, result), and(0xf, byte(i, cd)))
                 i := add(i, 4)
             }
             cd := calldataload(202)
             for { let i := 3 } lt(i, 33) {} {
-                result := or(shl(8, result), byte(i, cd))
+                result := or(shl(4, result), and(0xf, byte(i, cd)))
                 i := add(i, 4)
             }
 
-            mstore(add(stored, 0x20), result)
-
             cd := calldataload(236)
             for { let i := 3 } lt(i, 33) {} {
-                result := or(shl(8, result), byte(i, cd))
+                result := or(shl(4, result), and(0xf, byte(i, cd)))
                 i := add(i, 4)
             }
             cd := calldataload(270)
             for { let i := 3 } lt(i, 33) {} {
-                result := or(shl(8, result), byte(i, cd))
+                result := or(shl(4, result), and(0xf, byte(i, cd)))
                 i := add(i, 4)
             }
             cd := calldataload(304)
             for { let i := 3 } lt(i, 33) {} {
-                result := or(shl(8, result), byte(i, cd))
+                result := or(shl(4, result), and(0xf, byte(i, cd)))
                 i := add(i, 4)
             }
             cd := calldataload(338)
             for { let i := 3 } lt(i, 33) {} {
-                result := or(shl(8, result), byte(i, cd))
+                result := or(shl(4, result), and(0xf, byte(i, cd)))
                 i := add(i, 4)
             }
-
-            mstore(add(stored, 0x40), result)
         }
 
-        boards[id] = stored;
+        boards[id] = result;
     }
 
-    function updateResult(uint256 i, uint256 mod, bytes memory result, bytes storage stored, uint256 index)
+    function updateResult(uint256 i, uint256 mod, bytes memory result, bytes32 stored, uint256 index)
         internal
-        view
+        pure
         returns (uint256 inc, uint256 sinc)
     {
         unchecked {
@@ -128,10 +124,14 @@ contract Challenge {
                 result[i] = 0x7c;
             } else {
                 result[i] = 0xe2;
-                bytes1 value = stored[index];
-                if (value == 0xa0 || value == 0xa1) result[++i] = 0x96;
-                else result[++i] = 0x99;
-                result[++i] = value;
+                bytes1 value = (stored[index / 2] >> ((index + 1) % 2) * 4) & 0x0f; //bytes1(0x0f) & bytes1(stored >> (31 - index / 2) * 8);
+                if (value == 0x00 || value == 0x01) {
+                    result[++i] = 0x96;
+                    result[++i] = bytes1(0xa0 | uint8(value));
+                } else {
+                    result[++i] = 0x99;
+                    result[++i] = bytes1(0x90 | uint8(value));
+                }
                 index++;
             }
 
@@ -140,7 +140,7 @@ contract Challenge {
     }
 
     function getBoard(bytes32 id) external view returns (string memory) {
-        bytes storage stored = boards[id];
+        bytes32 stored = boards[id];
         bytes memory result = new bytes(271);
         uint256 index = 0;
         uint256 remainder = 0;
