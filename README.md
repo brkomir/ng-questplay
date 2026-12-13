@@ -1,3 +1,21 @@
+# My Node Guardians solutions
+
+My solutions to Node Guardians' Solidity quests, written in April and May 2024,
+including all four Yul quests, both gas-optimization quests and all four problems of
+Gas Golfing – Fal Aran Spring Festival, the platform's first gas-golfing tournament
+(`campaigns/gas-golfing-s1/`). Measured locally on the public test inputs, I took
+remove-duplicates from 56,156 to 17,046 gas and internal-representation from 89,444
+to 24,272.
+
+The quests themselves come from Node Guardians' public repo
+[ng-quests-public](https://github.com/Nodeguardians/ng-quests-public); the solutions
+are mine. The Node Guardians site has since closed, along with its submissions and
+leaderboards.
+
+---
+
+*The original Node Guardians Questplay README follows.*
+
 ![Node Guardians: Quests](./media/banner.webp)
 
 Welcome guardian. The road out will be treacherous, but remember, fortune favors the brave.
